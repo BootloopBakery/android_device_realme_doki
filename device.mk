@@ -501,6 +501,9 @@ PRODUCT_SOONG_NAMESPACES += \
 # Compiler filter
 PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
 
+# Reduce system server verbosity
+PRODUCT_SYSTEM_SERVER_DEBUG_INFO := false
+
 # Thermal
 PRODUCT_PACKAGES += \
     android.hardware.thermal-service.mediatek
