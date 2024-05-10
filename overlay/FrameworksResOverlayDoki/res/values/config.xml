@@ -77,6 +77,9 @@
     <bool name="config_powerDecoupleInteractiveModeFromDisplay">false</bool>
     <bool name="config_supportDoubleTapWake">true</bool>
 
+    <!-- Bytes that the PinnerService will pin for Home app -->
+    <integer name="config_pinnerHomePinBytes">6291456</integer>
+
     <!-- Media / Display / Audio -->
     <bool name="config_enableWifiDisplay">true</bool>
     <bool name="config_useDevInputEventForAudioJack">true</bool>
