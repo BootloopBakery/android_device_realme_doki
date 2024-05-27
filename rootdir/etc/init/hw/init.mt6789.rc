@@ -306,6 +306,10 @@ on post-fs-data
 # End of adding by MTK drivers
 # -----------------------
 on boot
+    # AW36518 LED class used by the camera service for torch strength
+    chown cameraserver camera /sys/class/leds/flashlight/brightness
+    chmod 0600 /sys/class/leds/flashlight/brightness
+
     # start EAS+
     write /sys/devices/system/cpu/eas/enable 1
     

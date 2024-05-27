@@ -126,6 +126,8 @@ PRODUCT_PACKAGES += \
     android.hardware.boot-service.default_recovery:64
 
 # Camera
+$(call soong_config_set,libcameraservice,ext_lib,//$(LOCAL_PATH):libcameraservice_extension.doki)
+
 PRODUCT_PACKAGES += \
     android.hardware.camera.common@1.0.vendor:64 \
     android.hardware.camera.device@3.6.vendor:64 \
