@@ -116,4 +116,7 @@
     <bool name="config_zramWriteback">true</bool>
     <integer name="config_num_physical_slots">2</integer>
     <bool name="config_setPackageNameOnWifiP2p">true</bool>
+
+    <!-- The amount to scale fullscreen snapshots for Overview and snapshot starting windows. -->
+    <item name="config_highResTaskSnapshotScale" format="float" type="dimen">0.7</item>
 </resources>
