@@ -281,6 +281,15 @@
       "ResetOnInit": true
     },
     {
+      "Name": "PMQoSCpuDmaLatency",
+      "Path": "/dev/cpu_dma_latency",
+      "Values": [
+        "51",
+        "0"
+      ],
+      "HoldFd": true
+    },
+    {
       "Name": "OTHER",
       "Paths": [
         "<AdpfConfig>:OTHER"
@@ -492,14 +501,14 @@
     {
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "CPUSuperClusterMinFreq",
-      "Duration": 1000,
-      "Value": "2000000"
+      "Duration": 0,
+      "Value": "1800000"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "CPUEfficiencyClusterMinFreq",
-      "Duration": 1000,
-      "Value": "1900000"
+      "Duration": 0,
+      "Value": "1600000"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
@@ -517,7 +526,7 @@
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "TAUclampMin",
       "Duration": 0,
-      "Value": "30"
+      "Value": "100"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
@@ -534,8 +543,14 @@
     {
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "MemFreq",
-      "Duration": 4000,
+      "Duration": 0,
       "Value": "4266000000"
+    },
+    {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Node": "PMQoSCpuDmaLatency",
+      "Duration": 0,
+      "Value": "0"
     },
     {
       "PowerHint": "DOUBLE_TAP_TO_WAKE",
