@@ -1,0 +1,89 @@
+import /vendor/etc/init/hw/init.mtkgki.rc
+
+# RMX3630 (MT6789) project init configuration
+
+on early-init
+    # Allow touch firmware sysfs fallback on OPLUS TP driver
+    write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
+
+on post-fs
+    # Trustonic TEE persistent registry (from stock vendor/etc/init/tee.rc)
+    chown system system /mnt/vendor/persist
+    chmod 0771 /mnt/vendor/persist
+    restorecon /mnt/vendor/persist
+    mkdir /mnt/vendor/persist/mcRegistry 0771 system system
+    chown system system /mnt/vendor/persist/mcRegistry/Store_1.tf
+    mkdir /mnt/vendor/persist/camera 0775 system system
+
+on boot
+    # Backlight
+    chown system system /sys/class/leds/lcd-backlight/brightness
+    chown system system /sys/class/leds/lcd-backlight/max_brightness
+    chmod 0664 /sys/class/leds/lcd-backlight/brightness
+
+
+    # Vibrator (MTK PMIC vibrator)
+    chown system system /sys/class/leds/vibrator/activate
+    chown system system /sys/class/leds/vibrator/brightness
+    chown system system /sys/class/leds/vibrator/duration
+    chown system system /sys/class/leds/vibrator/state
+    chmod 0660 /sys/class/leds/vibrator/activate
+    chmod 0660 /sys/class/leds/vibrator/duration
+    chmod 0660 /sys/class/leds/vibrator/state
+
+    # Fingerprint (Goodix GF3956)
+    chown system system /dev/goodix_fp
+    chmod 0660 /dev/goodix_fp
+
+    # Touchpanel (FocalTech FT3518 double-tap-to-wake)
+    chown system system /sys/bus/i2c/devices/0-0038/dt2w_enable
+    chmod 0660 /sys/bus/i2c/devices/0-0038/dt2w_enable
+
+on post-fs-data
+    # Camera AF nodes
+    chmod 0660 /dev/MAINAF
+    chown system camera /dev/MAINAF
+    chmod 0660 /dev/MAINAF2
+    chown system camera /dev/MAINAF2
+    chmod 0660 /dev/SUBAF
+    chown system camera /dev/SUBAF
+    chmod 0660 /dev/GAF001AF
+    chown system camera /dev/GAF001AF
+    chmod 0660 /dev/DW9714AF
+    chown system camera /dev/DW9714AF
+    chmod 0660 /dev/LC898212AF
+    chown system camera /dev/LC898212AF
+    chmod 0660 /dev/BU64745GWZAF
+    chown system camera /dev/BU64745GWZAF
+
+
+    # NFC (NXP PN557)
+    mkdir /data/vendor/nfc 0770 nfc nfc
+    mkdir /data/vendor/nfc/param 0770 nfc nfc
+    chmod 0660 /dev/pn553
+    chown nfc nfc /dev/pn553
+
+    # Trustonic TEE SFS / key provisioning
+    mkdir /data/vendor/key_provisioning 0771 system system
+    mkdir /data/vendor/mcRegistry 0775 system system
+
+    # Fingerprint storage
+    mkdir /data/vendor/fingerprint 0770 system system
+    mkdir /mnt/vendor/persist/fingerprint 0770 system system
+
+    # SPM / SMB
+    chown system system /proc/smb/ScreenComm
+    chmod 0660 /proc/smb/ScreenComm
+    chmod 0660 /dev/spm
+    chown system system /dev/spm
+
+on property:ro.crypto.state=unencrypted
+    mkdir /data/vendor/mcRegistry 0775 system system
+    chown system system /mnt/vendor/persist/mcRegistry/Store_1.tf
+
+on property:ro.crypto.type=file && property:ro.crypto.state=encrypted
+    mkdir /data/vendor/mcRegistry 0775 system system
+    chown system system /mnt/vendor/persist/mcRegistry/Store_1.tf
+
+on property:sys.boot_completed=1
+    setprop vendor.oplus.biometrics.fingerprint.boot_completed 1

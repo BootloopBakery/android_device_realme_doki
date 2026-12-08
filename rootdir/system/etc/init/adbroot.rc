@@ -1,0 +1,7 @@
+# Restart adbd when the root state is requested so that adbd can re-evaluate
+# service.adb.root at startup (see should_drop_privileges() in adbd/main.cpp).
+on property:service.adb.root=1
+    restart adbd
+
+on property:service.adb.root=0
+    restart adbd

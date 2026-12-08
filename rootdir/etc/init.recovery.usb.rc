@@ -1,0 +1,16 @@
+on early-init
+    write /sys/module/musb_hdrc/parameters/kernel_init_done 1
+
+on init
+    setprop sys.usb.configfs 1
+    setprop sys.usb.ffs.aio_compat 0
+    setprop sys.usb.controller "musb-hdrc"
+    setprop vendor.usb.controller "musb-hdrc"
+
+on post-fs
+    write /config/usb_gadget/g1/bcdUSB 0x0200
+    write /config/usb_gadget/g1/configs/b.1/MaxPower 500
+    write /sys/class/udc/musb-hdrc/device/cmode 3
+
+on boot
+    setprop sys.usb.config adb

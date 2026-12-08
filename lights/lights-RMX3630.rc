@@ -1,0 +1,11 @@
+on boot
+    chown system system /sys/class/leds/lcd-backlight/brightness
+    chown system system /sys/class/leds/lcd-backlight/max_brightness
+    chmod 0664 /sys/class/leds/lcd-backlight/brightness
+    chmod 0644 /sys/class/leds/lcd-backlight/max_brightness
+
+service vendor.light-default /vendor/bin/hw/android.hardware.lights-service.RMX3630
+    class hal
+    user system
+    group system
+    shutdown critical

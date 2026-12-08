@@ -1,0 +1,127 @@
+# Storage block devices (UFS & eMMC)
+/dev/block/sda                                   0660    root    system
+/dev/block/sdb                                   0660    root    system
+/dev/block/sdc                                   0660    root    system
+/dev/block/mmcblk0                               0660    root    system
+/dev/block/mmcblk0boot0                          0660    root    system
+/dev/block/mmcblk0boot1                          0660    root    system
+/dev/block/mmcblk0rpmb                           0660    root    system
+
+# Partition nodes
+/dev/block/by-name/boot      0640    root    system
+/dev/block/by-name/seccfg    0660    root    system
+/dev/block/by-name/secro     0640    root    system
+/dev/block/by-name/proinfo   0660    root    system
+/dev/block/by-name/nvram     0660    root    system
+/dev/block/by-name/para      0660    root    system
+/dev/block/by-name/frp       0660    root    system
+/dev/block/by-name/md1img_a  0640    root    system
+/dev/block/by-name/md1img_b  0640    root    system
+/dev/block/by-name/boot_para 0640    root    system
+/dev/block/by-name/otp       0660    root    system
+/dev/block/by-name/oplusreserve2 0660 root   system
+
+# Connectivity
+/dev/stpwmt               0660   system     system
+/dev/wmtdetect            0660   system     system
+/dev/fw_log_wmt           0660   system     system
+
+# BT
+/dev/stpbt                0660   bluetooth  bluetooth
+/dev/fw_log_bt            0660   bluetooth  bluetooth
+
+# GPS
+/dev/stpgps               0660   gps        gps
+/dev/stpgps2              0660   gps        gps
+/dev/gps_emi              0660   gps        gps
+/dev/gps_pwr              0660   gps        gps
+/dev/fw_log_gps           0660   gps        gps
+
+# WIFI
+/dev/wmtWifi              0660   wifi       wifi
+/dev/fw_log_wifi          0660   wifi       wifi
+
+# NFC (NXP PN557)
+/dev/pn553                0660   nfc        nfc
+
+# Fingerprint (Goodix GF3956 / OPLUS)
+/dev/goodix_fp            0660   system     system
+/dev/silead_fp            0660   system     system
+/dev/esfp0                0660   system     system
+/dev/fpsensor             0660   system     system
+/dev/focaltech_fp         0660   system     system
+
+# Smart PA (SIA81xx)
+/dev/sipa_up              0666   system     audio
+/dev/sipa_down            0666   system     audio
+/dev/sipa_cmd             0666   system     audio
+/dev/sipa_tool            0666   system     audio
+
+# FMRadio
+/dev/fm                   0660   system     system
+
+# Trustonic TEE driver
+/dev/mobicore             0600   system     system
+/dev/mobicore-user        0666   system     system
+/dev/trusty-ipc-dev0      0660   system     system
+/dev/teeperf              0666   system     system
+
+# V4L2 camera & codec
+/dev/video*               0660   camera     system
+/dev/media*               0660   camera     system
+/dev/v4l-subdev*          0660   camera     system
+/dev/vcu                  0660   camera     system
+/dev/vdec-fmt             0660   media      system
+/dev/fmt_sync             0660   system     system
+/dev/mtk_hcp              0660   camera     system
+/dev/camera_eeprom*       0660   system     camera
+
+# DRM / Display / GPU
+/dev/dri/card0            0660   system     system
+/dev/mali0                0666   system     graphics
+
+# USB
+/dev/bus/usb/*            0660   root       usb
+
+# Modem / CCCI
+/dev/ccci*                0660   radio      radio
+/dev/ttyC*                0660   radio      radio
+/dev/eemcs*               0660   radio      radio
+/sys/kernel/ccci          modem_info   0644   radio  radio
+/sys/kernel/ccci          md1_postfix  0644   radio  radio
+/sys/kernel/ccci          md2_postfix  0644   radio  radio
+/dev/ccci_pcm_rx          0660   audio      audio
+/dev/ccci_pcm_tx          0660   audio      audio
+/dev/ccci_aud             0660   audio      audio
+/dev/ccci2_aud            0660   audio      audio
+/dev/ccci3_aud            0660   audio      audio
+/dev/ccci_raw_audio       0660   audio      audio
+/dev/ccci3_raw_audio      0660   audio      audio
+/dev/eemcs_aud            0660   audio      audio
+
+# Sensors
+/dev/hf_manager           0660   system     system
+/dev/m_virtual_sensor_misc 0660  system     system
+/dev/ssc_interactive      0664   system     system
+
+# DMA heap
+/dev/dma_heap/mtk_mm                        0444   system     system
+/dev/dma_heap/mtk_mm-uncached               0444   system     system
+/dev/dma_heap/mtk_svp_page-uncached         0444   system     system
+/dev/dma_heap/mtk_prot_page-uncached        0444   system     system
+/dev/dma_heap/mtk_svp_region                0444   system     system
+/dev/dma_heap/mtk_svp_region-aligned        0444   system     system
+/dev/dma_heap/mtk_prot_region               0444   system     system
+/dev/dma_heap/mtk_prot_region-aligned       0444   system     system
+/dev/dma_heap/mtk_2d_fr_region              0444   system     system
+/dev/dma_heap/mtk_2d_fr_region-aligned      0444   system     system
+/dev/dma_heap/mtk_wfd_region                0444   system     system
+/dev/dma_heap/mtk_wfd_region-aligned        0444   system     system
+/dev/dma_heap/mtk_wfd_page-uncached         0444   system     system
+/dev/dma_heap/mtk_sapu_data_shm_region      0444   system     system
+/dev/dma_heap/mtk_sapu_data_shm_region-aligned   0444   system     system
+/dev/dma_heap/mtk_sapu_engine_shm_region    0444   system     system
+/dev/dma_heap/mtk_sapu_engine_shm_region-aligned 0444   system     system
+
+# Raw HID devices
+/dev/hidraw*              0660   system     system

@@ -1,0 +1,37 @@
+# BatteryInfo
+/sys/devices/platform/soc/11017000.i2c/i2c-5/5-006b/power_supply/charger(/.*)?                  u:object_r:sysfs_batteryinfo:s0
+/sys/devices/platform/soc/11017000.i2c/i2c-5/5-0053/power_supply/charger(/.*)?                  u:object_r:sysfs_batteryinfo:s0
+
+# Camera
+/data/vendor/anc_yuvnight/working_dir(/.*)?                                                     u:object_r:vendor_megvii_data_file:s0
+/data/vendor/arcsoft(/.*)?                                                                      u:object_r:vendor_arcsoft_data_file:s0
+
+# Data
+/data/storage_dbg(/.*)?                                                                         u:object_r:storage_dbg_data_file:s0
+
+# Audio Smart PA (SIA81xx)
+/dev/sipa_up                                                                                    u:object_r:sipa_device:s0
+/dev/sipa_down                                                                                  u:object_r:sipa_device:s0
+/dev/sipa_cmd                                                                                   u:object_r:sipa_device:s0
+/dev/sipa_tool                                                                                  u:object_r:sipa_device:s0
+
+# NFC (NXP PN557)
+/dev/pn553                                                                                      u:object_r:nfc_device:s0
+
+# Fingerprint (OPLUS Goodix GF3956)
+/(odm|vendor/odm)/bin/hw/vendor\.oplus\.hardware\.biometrics\.fingerprint@2\.1-service          u:object_r:hal_fingerprint_default_exec:s0
+/(odm|vendor/odm)/bin/init\.oplus\.fingerprints\.sh                                             u:object_r:init_insmod_sh_exec:s0
+/data/vendor/fingerprint(/.*)?                                                                  u:object_r:vendor_gf_data_file:s0
+/data/vendor/goodix/gf_data(/.*)?                                                               u:object_r:vendor_gf_data_file:s0
+
+# Lights
+/(vendor|system/vendor)/bin/hw/android\.hardware\.lights-service\.RMX3630                       u:object_r:hal_light_default_exec:s0
+
+# OPLUS Performance HAL
+/(vendor|system/vendor)/bin/hw/vendor\.oplus\.hardware\.performance-service                     u:object_r:hal_oplus_performance_aidl_exec:s0
+
+# OPLUS reserve partition
+/dev/block/by-name/oplusreserve2                                                                u:object_r:oplus_block_device:s0
+
+# MediaTek Codec2 service
+/(vendor|system/vendor)/bin/hw/android\.hardware\.media\.c2-mtk-service                         u:object_r:mtk_hal_c2_exec:s0

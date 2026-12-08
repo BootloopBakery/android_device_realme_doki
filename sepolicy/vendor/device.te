@@ -1,0 +1,5 @@
+# Audio Smart PA (SIA81xx)
+type sipa_device, dev_type;
+
+# OPLUS reserve block device
+type oplus_block_device, dev_type;

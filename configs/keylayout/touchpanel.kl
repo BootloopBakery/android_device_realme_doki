@@ -1,0 +1,2 @@
+# OPLUS touchscreen v2 (FocalTech FT3518) double-tap-to-wake gesture key (KEY_F4 = 62)
+key 62    WAKEUP

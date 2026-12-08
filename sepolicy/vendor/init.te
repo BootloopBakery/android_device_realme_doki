@@ -1,0 +1,4 @@
+allow init sysfs_devices_block:file rw_file_perms;
+
+get_prop(init, vendor_mtk_service_nvram_restore_prop)
+get_prop(init, vts_status_prop)

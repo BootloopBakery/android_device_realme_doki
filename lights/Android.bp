@@ -1,0 +1,21 @@
+//
+// SPDX-FileCopyrightText: 2026 BootloopBakery
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "android.hardware.lights-service.RMX3630",
+    relative_install_path: "hw",
+    init_rc: ["lights-RMX3630.rc"],
+    vintf_fragments: ["lights-RMX3630.xml"],
+    vendor: true,
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "android.hardware.light-V2-ndk",
+    ],
+    srcs: [
+        "Lights.cpp",
+        "service.cpp",
+    ],
+}

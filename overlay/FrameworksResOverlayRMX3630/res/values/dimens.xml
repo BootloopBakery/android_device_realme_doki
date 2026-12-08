@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Status bar height matching RMX3630 107px punch-hole cutout -->
+    <dimen name="status_bar_height_portrait">107px</dimen>
+    <dimen name="status_bar_height_landscape">24dp</dimen>
+
+    <!-- Rounded corners (ro.display.rc.size=102,102,102,102) -->
+    <dimen name="rounded_corner_radius">102px</dimen>
+    <dimen name="rounded_corner_radius_top">102px</dimen>
+    <dimen name="rounded_corner_radius_bottom">102px</dimen>
+</resources>

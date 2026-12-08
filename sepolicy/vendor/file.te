@@ -1,0 +1,22 @@
+# Camera
+type vendor_arcsoft_data_file, file_type, data_file_type, mlstrustedobject;
+type vendor_megvii_data_file, file_type, data_file_type, mlstrustedobject;
+
+# Data
+type storage_dbg_data_file, file_type, core_data_file_type, data_file_type;
+
+# Fingerprint & OPLUS proc nodes
+type vendor_gf_data_file, file_type, data_file_type;
+type proc_fp_id, fs_type, proc_type;
+type proc_oplus_version, fs_type, proc_type;
+type proc_touchpanel, fs_type, proc_type;
+type proc_oplus_scheduler, fs_type, proc_type;
+
+# NFC
+type nfc_vendor_data_file, file_type, data_file_type;
+
+# Torch
+type sysfs_sub_torch_file, fs_type, sysfs_type;
+type sysfs_torch_file, fs_type, sysfs_type;
+type sysfs_wide_torch_file, fs_type, sysfs_type;
+type sysfs_tp_dt2w, fs_type, sysfs_type;

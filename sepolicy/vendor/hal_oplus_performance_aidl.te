@@ -1,0 +1,16 @@
+type hal_oplus_performance_aidl, domain;
+type hal_oplus_performance_aidl_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_oplus_performance_aidl)
+
+binder_use(hal_oplus_performance_aidl)
+
+hal_server_domain(hal_oplus_performance_aidl, hal_oplus_performance)
+binder_call(hal_oplus_performance_client, hal_oplus_performance_server)
+add_service(hal_oplus_performance_server, hal_oplus_performance_aidl_service)
+allow hal_oplus_performance_client hal_oplus_performance_aidl_service:service_manager find;
+
+hal_client_domain(hal_audio_default, hal_oplus_performance)
+hal_client_domain(hal_fingerprint_default, hal_oplus_performance)
+hal_client_domain(mtk_hal_camera, hal_oplus_performance)
+hal_client_domain(mtk_hal_c2, hal_oplus_performance)
+hal_client_domain(mediacodec, hal_oplus_performance)
