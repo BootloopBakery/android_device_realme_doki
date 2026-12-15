@@ -10,6 +10,8 @@ allow mtk_hal_camera vendor_megvii_data_file:file { read write create getattr op
 allow mtk_hal_camera property_socket:sock_file write;
 allow mtk_hal_camera proc_oplus_scheduler:dir r_dir_perms;
 allow mtk_hal_camera proc_oplus_scheduler:file rw_file_perms;
+allow mtk_hal_camera persist_data_file:dir search;
+allow mtk_hal_camera proc_version:file r_file_perms;
 
 get_prop(mtk_hal_camera, vendor_camera_prop)
 set_prop(mtk_hal_camera, vendor_mtk_camera_prop)

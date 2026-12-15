@@ -1,6 +1,7 @@
 # Audio
 vendor.audiomediatek.                       u:object_r:vendor_audioserver_prop:s0
 audio.tuning.def_path                       u:object_r:vendor_mtk_audio_prop:s0
+ro.oplus.audio.                             u:object_r:vendor_mtk_audio_prop:s0
 
 # Camera
 persist.vendor.camera.                      u:object_r:vendor_camera_prop:s0
@@ -9,6 +10,8 @@ vendor.camera.vm.parameters                 u:object_r:vendor_mtk_camera_prop:s0
 ro.mtk_cam_dualzoom_support                 u:object_r:vendor_mtk_camera_prop:s0
 ro.mtk_cam_stereo_camera_support            u:object_r:vendor_mtk_camera_prop:s0
 vendor.debug.seninf.hs_trail                u:object_r:vendor_mtk_camera_prop:s0
+vendor.oplus.camera.                        u:object_r:vendor_mtk_camera_prop:s0
+vendor.debug.tpi.                           u:object_r:vendor_mtk_camera_prop:s0
 
 RUNTIME_OVERRIDE_OPENCL_MEM_TYPE            u:object_r:exported_default_prop:s0
 RUNTIME_OVERRIDE_LOG_LEVEL                  u:object_r:exported_default_prop:s0
