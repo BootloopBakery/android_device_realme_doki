@@ -9,7 +9,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
 # Inherit from device makefile.
-$(call inherit-product, device/realme/RMX3630/device.mk)
+$(call inherit-product, device/realme/doki/device.mk)
 
 # Set device flags before inheriting the common phone configuration.
 TARGET_DISABLE_EPPE := true
@@ -18,8 +18,8 @@ TARGET_FACE_UNLOCK_SUPPORTED := true
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 BOARD_VENDOR := realme
-PRODUCT_NAME := lineage_RMX3630
-PRODUCT_DEVICE := RMX3630
+PRODUCT_NAME := lineage_doki
+PRODUCT_DEVICE := doki
 PRODUCT_MANUFACTURER := realme
 PRODUCT_BRAND := realme
 PRODUCT_MODEL := RMX3630

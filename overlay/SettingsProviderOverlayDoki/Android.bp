@@ -5,6 +5,6 @@
 //
 
 runtime_resource_overlay {
-    name: "SystemUIOverlayRMX3630",
+    name: "SettingsProviderOverlayDoki",
     vendor: true,
 }

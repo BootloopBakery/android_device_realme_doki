@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/realme/RMX3630
+DEVICE_PATH := device/realme/doki
 
 # AAPT
 PRODUCT_AAPT_CONFIG := normal
@@ -258,7 +258,7 @@ PRODUCT_PACKAGES += \
 
 # Lights (scales 0-255 to /sys/class/leds/lcd-backlight normal range 2..2047)
 PRODUCT_PACKAGES += \
-    android.hardware.lights-service.RMX3630
+    android.hardware.lights-service.doki
 
 # Linker
 PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \
@@ -301,11 +301,11 @@ $(call inherit-product, hardware/mediatek/overlay/mssi.mk)
 PRODUCT_ENFORCE_RRO_TARGETS := *
 PRODUCT_PACKAGES += \
     ApertureOverlay \
-    FrameworksResOverlayRMX3630 \
+    FrameworksResOverlayDoki \
     NcmTetheringOverlay \
-    SettingsProviderOverlayRMX3630 \
-    SettingsResOverlayRMX3630 \
-    SystemUIOverlayRMX3630
+    SettingsProviderOverlayDoki \
+    SettingsResOverlayDoki \
+    SystemUIOverlayDoki
 
 # Permissions
 PRODUCT_COPY_FILES += \
@@ -448,7 +448,7 @@ PRODUCT_PACKAGES += \
     android.hardware.sensors@2.0-subhal-impl-1.0 \
     android.hardware.sensors@2.0-ScopedWakelock.vendor:64 \
     sensors.dynamic_sensor_hal:64 \
-    sensors.rmx3630_light:64
+    sensors.doki_light:64
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
@@ -522,4 +522,4 @@ PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/wifi/,$(TARGET_COPY_OUT_VENDOR)/etc/wifi)
 
 # Inherit proprietary vendor blobs
-$(call inherit-product, vendor/realme/RMX3630/RMX3630-vendor.mk)
+$(call inherit-product, vendor/realme/doki/doki-vendor.mk)

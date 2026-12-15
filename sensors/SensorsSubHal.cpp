@@ -2,9 +2,9 @@
  * SPDX-FileCopyrightText: The LineageOS Project
  * SPDX-License-Identifier: Apache-2.0
  *
- * Sensors MultiHAL 2.0 wrapper SubHAL for realme 10 4G (RMX3630).
+ * Sensors MultiHAL 2.0 wrapper SubHAL for realme 10 4G (doki / RMX3630).
  *
- * RMX3630's MTK sensorhub exposes the under-screen TCS3701 ambient light
+ * doki's MTK sensorhub exposes the under-screen TCS3701 ambient light
  * sensor as OPLUS custom type android.sensor.wise_light (65627) rather than
  * standard android.sensor.light (5), causing AOSP AutomaticBrightnessController
  * to find no light sensor (mLightSensor=null).
@@ -50,9 +50,9 @@ namespace {
 constexpr auto kWiseLightType = static_cast<SensorType>(65627);
 constexpr int32_t kVirtualLightHandle = 0x0001005b;
 
-class Rmx3630LightSubHal final : public ISensorsSubHal {
+class DokiLightSubHal final : public ISensorsSubHal {
   public:
-    Rmx3630LightSubHal() {
+    DokiLightSubHal() {
         lib_handle_ = dlopen("/vendor/lib64/hw/android.hardware.sensors@2.X-subhal-mediatek.so",
                              RTLD_NOW);
         if (!lib_handle_) {
@@ -74,7 +74,7 @@ class Rmx3630LightSubHal final : public ISensorsSubHal {
         LOG(INFO) << "Loaded backend MTK sensors subHAL (version=0x" << std::hex << version << ")";
     }
 
-    ~Rmx3630LightSubHal() override {
+    ~DokiLightSubHal() override {
         if (lib_handle_) {
             dlclose(lib_handle_);
         }
@@ -214,7 +214,7 @@ class Rmx3630LightSubHal final : public ISensorsSubHal {
         return impl_->debug(fd, args);
     }
 
-    const std::string getName() override { return "rmx3630-light-subhal"; }
+    const std::string getName() override { return "doki-light-subhal"; }
 
     Return<Result> initialize(const sp<IHalProxyCallback>& halProxyCallback) override {
         callback_ = new ProxyCallback(this, halProxyCallback);
@@ -224,7 +224,7 @@ class Rmx3630LightSubHal final : public ISensorsSubHal {
   private:
     class ProxyCallback final : public IHalProxyCallback {
       public:
-        ProxyCallback(Rmx3630LightSubHal* parent, const sp<IHalProxyCallback>& upstream)
+        ProxyCallback(DokiLightSubHal* parent, const sp<IHalProxyCallback>& upstream)
             : parent_(parent), upstream_(upstream) {}
 
         Return<void> onDynamicSensorsConnected(const hidl_vec<SensorInfo>& sensorInfos) override {
@@ -244,7 +244,7 @@ class Rmx3630LightSubHal final : public ISensorsSubHal {
         }
 
       private:
-        Rmx3630LightSubHal* parent_;
+        DokiLightSubHal* parent_;
         sp<IHalProxyCallback> upstream_;
     };
 
@@ -314,7 +314,7 @@ class Rmx3630LightSubHal final : public ISensorsSubHal {
 
 __attribute__((visibility("default"))) extern "C" ISensorsSubHal* sensorsHalGetSubHal(
         uint32_t* version) {
-    static Rmx3630LightSubHal sub_hal;
+    static DokiLightSubHal sub_hal;
     *version = SUB_HAL_2_0_VERSION;
     return &sub_hal;
 }

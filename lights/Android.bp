@@ -4,10 +4,10 @@
 //
 
 cc_binary {
-    name: "android.hardware.lights-service.RMX3630",
+    name: "android.hardware.lights-service.doki",
     relative_install_path: "hw",
-    init_rc: ["lights-RMX3630.rc"],
-    vintf_fragments: ["lights-RMX3630.xml"],
+    init_rc: ["lights-doki.rc"],
+    vintf_fragments: ["lights-doki.xml"],
     vendor: true,
     shared_libs: [
         "libbase",

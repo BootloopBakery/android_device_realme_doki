@@ -18,7 +18,7 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
-    'device/realme/RMX3630',
+    'device/realme/doki',
     'hardware/mediatek',
     'hardware/mediatek/libmtkperf_client',
     'hardware/mediatek/libion_mtk',
@@ -174,7 +174,7 @@ blob_fixups: blob_fixups_user_type = {
 }  # fmt: skip
 
 module = ExtractUtilsModule(
-    'RMX3630',
+    'doki',
     'realme',
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,

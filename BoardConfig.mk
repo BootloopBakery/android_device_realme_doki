@@ -4,8 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/realme/RMX3630
-KERNEL_PATH := device/realme/RMX3630-kernel
+DEVICE_PATH := device/realme/doki
+KERNEL_PATH := device/realme/doki-kernel
 
 # Architecture
 TARGET_ARCH := arm64
@@ -44,7 +44,7 @@ BOARD_USES_ALSA_AUDIO := true
 
 # Bootloader / Platform
 TARGET_BOARD_PLATFORM := mt6789
-TARGET_BOOTLOADER_BOARD_NAME := RMX3630
+TARGET_BOOTLOADER_BOARD_NAME := doki
 
 # Boot image (stock Boot Header v4 parameters from RMX3630 boot_a / vendor_boot_a)
 BOARD_BOOT_HEADER_VERSION := 4
@@ -112,7 +112,7 @@ TARGET_SCREEN_DENSITY := 420
 TARGET_USES_VULKAN := true
 
 # OTA assert
-TARGET_OTA_ASSERT_DEVICE := RMX3630,RMX3630RU,RMX3630EEA,RMX3630TR,RE8DDCL1
+TARGET_OTA_ASSERT_DEVICE := doki,RMX3630,RMX3630RU,RMX3630EEA,RMX3630TR,RE8DDCL1
 
 # Partitions (verified from RMX3630 stock super.img lpdump)
 BOARD_FLASH_BLOCK_SIZE := 262144 # BOARD_KERNEL_PAGESIZE * 64
@@ -243,4 +243,4 @@ WIFI_HAL_INTERFACE_COMBINATIONS += ,{{{STA}, 1}, {{NAN}, 1}}
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 
 # Inherit proprietary blobs
-include vendor/realme/RMX3630/BoardConfigVendor.mk
+include vendor/realme/doki/BoardConfigVendor.mk

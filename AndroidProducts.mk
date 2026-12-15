@@ -5,4 +5,4 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_RMX3630.mk
+    $(LOCAL_DIR)/lineage_doki.mk

@@ -4,7 +4,7 @@
 //
 
 cc_library_shared {
-    name: "sensors.rmx3630_light",
+    name: "sensors.doki_light",
     relative_install_path: "hw",
     defaults: ["hidl_defaults"],
     vendor: true,
@@ -26,7 +26,7 @@ cc_library_shared {
         "libhardware_headers",
     ],
     cflags: [
-        "-DLOG_TAG=\"sensors.rmx3630_light\"",
+        "-DLOG_TAG=\"sensors.doki_light\"",
         "-Wall",
         "-Werror",
     ],

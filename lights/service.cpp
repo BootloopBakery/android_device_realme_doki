@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-#define LOG_TAG "android.hardware.lights-service.RMX3630"
+#define LOG_TAG "android.hardware.lights-service.doki"
 
 #include "Lights.h"
 

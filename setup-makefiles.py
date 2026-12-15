@@ -10,7 +10,7 @@ from extract_utils.main import (
 )
 
 module = ExtractUtilsModule(
-    'RMX3630',
+    'doki',
     'realme',
 )
 

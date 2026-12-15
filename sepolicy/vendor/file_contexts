@@ -25,7 +25,7 @@
 /data/vendor/goodix/gf_data(/.*)?                                                               u:object_r:vendor_gf_data_file:s0
 
 # Lights
-/(vendor|system/vendor)/bin/hw/android\.hardware\.lights-service\.RMX3630                       u:object_r:hal_light_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.lights-service\.doki                          u:object_r:hal_light_default_exec:s0
 
 # OPLUS Performance HAL
 /(vendor|system/vendor)/bin/hw/vendor\.oplus\.hardware\.performance-service                     u:object_r:hal_oplus_performance_aidl_exec:s0
