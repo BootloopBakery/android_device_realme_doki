@@ -219,9 +219,6 @@ ro.vendor.mtk_mvpu_security_support=0
 ro.vendor.mtk_ovl_bringup=0
 ro.vendor.mtk_wfd_support=1
 
-# MTE
-persist.arm64.memtag.system_server=off
-
 # Neural Networks
 debug.mtk_tflite.target_nnapi=29
 ro.vendor.mtk_nn.option=A,B,C,D,E,F,G,Z
@@ -281,7 +278,6 @@ persist.vendor.radio.smart.data.switch=1
 persist.vendor.xfrm_support=1
 ro.telephony.default_network=9,9,9,9
 ro.telephony.iwlan_operation_mode=AP-assisted
-ro.telephony.sim.count=2
 telephony.active_modems.max_count=2
 ro.vendor.md_prop_ver=1
 ro.vendor.mtk_c2k_lte_mode=0
@@ -307,7 +303,6 @@ ro.vendor.radio.max.multisim=dsds
 ro.vendor.sim_me_lock_mode=3
 
 # RKPD
-remote_provisioning.enable_rkpd=true
 remote_provisioning.hostname=remoteprovisioning.googleapis.com
 remote_provisioning.connect_timeout_millis=2000
 
