@@ -162,8 +162,7 @@ PRODUCT_PACKAGES += \
 
 # DRM
 PRODUCT_PACKAGES += \
-    com.android.hardware.drm.clearkey \
-    android.hardware.drm@1.4.vendor
+    com.android.hardware.drm.clearkey
 
 # Dynamic partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
@@ -283,7 +282,7 @@ PRODUCT_PACKAGES += \
     libminijail.vendor:64
 
 PRODUCT_PACKAGES += \
-    android.hardware.cas@1.2-service-lazy
+    com.android.hardware.cas
 
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/media,$(TARGET_COPY_OUT_VENDOR)/etc)
