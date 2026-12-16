@@ -48,8 +48,6 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/hw/android.hardware.gnss-impl-mediatek.so',
     ): blob_fixup()
         .replace_needed('android.hardware.gnss-V1-ndk_platform.so', 'android.hardware.gnss-V1-ndk.so'),
-    'vendor/lib64/mt6789/libdip_postproc.so': blob_fixup()
-        .add_needed('libdpframework_shim.so'),
     'vendor/lib64/hw/mt6789/android.hardware.camera.provider@2.6-impl-mediatek.so': blob_fixup()
         .replace_needed('libhidlbase.so', 'libhidlbase-v32.so')
         .replace_needed('libbinder.so', 'libbinder-v32.so')
@@ -122,6 +120,10 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/mt6789/libaaa_ltm.so',
     ): blob_fixup()
         .add_needed('liblog.so'),
+    'vendor/lib64/mt6789/libneuron_adapter_mgvi.so': blob_fixup()
+        .clear_symbol_version('AHardwareBuffer_describe')
+        .clear_symbol_version('AHardwareBuffer_lock')
+        .clear_symbol_version('AHardwareBuffer_unlock'),
     'vendor/lib64/mt6789/libneuralnetworks_sl_driver_mtk_prebuilt.so': blob_fixup()
         .add_needed('libbase_shim.so')
         .clear_symbol_version('AHardwareBuffer_allocate')

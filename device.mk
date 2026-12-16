@@ -403,7 +403,6 @@ PRODUCT_PACKAGES += \
 # Vendor compat / VNDK libs required for Android 12 GRF blobs on Android 17
 PRODUCT_PACKAGES += \
     libcamera_metadata_shim \
-    libdpframework_shim \
     libexpat.vendor \
     libunwindstack.vendor \
     libchrome.vendor:64 \
