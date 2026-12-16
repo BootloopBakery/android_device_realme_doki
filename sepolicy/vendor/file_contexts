@@ -21,7 +21,6 @@
 
 # Fingerprint (OPLUS Goodix GF3956)
 /(odm|vendor/odm)/bin/hw/vendor\.oplus\.hardware\.biometrics\.fingerprint@2\.1-service          u:object_r:hal_fingerprint_default_exec:s0
-/(odm|vendor/odm)/bin/init\.oplus\.fingerprints\.sh                                             u:object_r:init_insmod_sh_exec:s0
 /data/vendor/fingerprint(/.*)?                                                                  u:object_r:vendor_gf_data_file:s0
 /data/vendor/goodix/gf_data(/.*)?                                                               u:object_r:vendor_gf_data_file:s0
 

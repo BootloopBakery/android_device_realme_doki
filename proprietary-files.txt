@@ -679,23 +679,10 @@ vendor/lib64/vendor.mediatek.hardware.pq@2.7.so
 vendor/lib64/vendor.mediatek.hardware.pq@2.8.so
 vendor/lib64/vendor.mediatek.hardware.pq@2.9.so
 
-# Fingerprint (OPLUS)
+# Fingerprint (OPLUS Goodix GF3956)
 odm/bin/hw/vendor.oplus.hardware.biometrics.fingerprint@2.1-service
-odm/bin/init.oplus.fingerprints.sh
 odm/etc/init/vendor.oplus.hardware.biometrics.fingerprint@2.1-service.rc
 odm/etc/vintf/manifest/manifest_oplus_fingerprint.xml
-odm/lib64/hw/fingerprint.goodix_G2.default.so
-odm/lib64/hw/fingerprint.goodix_G3.default.so
-odm/lib64/hw/fingerprint.goodix_G5.default.so
-odm/lib64/hw/fingerprint.goodix_G6.default.so
-odm/lib64/hw/fingerprint.goodix_G7.default.so
-odm/lib64/hw/sidefp_fingerprint.default.so
-odm/lib64/libTeeClient.so
-odm/lib64/libgf_hal_G2.so
-odm/lib64/libgf_hal_G3.so
-odm/lib64/libgf_hal_G5.so
-odm/lib64/libgf_hal_G6.so
-odm/lib64/libgf_hal_G7.so
 odm/lib64/libosenseaidlhalclient.so
 odm/lib64/vendor.oplus.hardware.biometrics.fingerprint@2.1.so
 odm/lib64/vendor.oplus.hardware.commondcs-V1-ndk_platform.so
