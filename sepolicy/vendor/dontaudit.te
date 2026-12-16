@@ -4,6 +4,7 @@ dontaudit {
   hal_fingerprint_default
   mtk_hal_camera
   mtk_hal_pq
+  vpud_native
 } default_prop:file r_file_perms;
 
 dontaudit {
@@ -12,4 +13,7 @@ dontaudit {
   rild
 } default_android_service:service_manager { add find };
 
-dontaudit hal_fingerprint_default rootfs:dir read;
+dontaudit hal_fingerprint_default rootfs:dir { read open };
+dontaudit hal_fingerprint_default system_data_root_file:dir { read open };
+dontaudit init hal_fingerprint_default:process ptrace;
+dontaudit { audioserver surfaceflinger } vendor_default_prop:file r_file_perms;

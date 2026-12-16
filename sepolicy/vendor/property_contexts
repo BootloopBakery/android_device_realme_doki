@@ -36,6 +36,9 @@ persist.vendor.nfc.            u:object_r:vendor_nfc_prop:s0
 # TEE property
 vendor.tee.googlekey.status                          u:object_r:vendor_mtk_trustonic_tee_prop:s0
 
+# Bluetooth / WMT
+vendor.bluetooth_fw_ver                              u:object_r:vendor_mtk_wmt_prop:s0
+
 # OPLUS Fingerprint
 vendor.oplus.biometrics.fingerprint.        u:object_r:vendor_fingerprint_prop:s0
 persist.vendor.fingerprint.                 u:object_r:vendor_fingerprint_prop:s0
