@@ -48,15 +48,8 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/hw/android.hardware.gnss-impl-mediatek.so',
     ): blob_fixup()
         .replace_needed('android.hardware.gnss-V1-ndk_platform.so', 'android.hardware.gnss-V1-ndk.so'),
-    (
-        'vendor/lib64/hw/mt6789/vendor.mediatek.hardware.pq@2.15-impl.so',
-        'vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service',
-    ): blob_fixup()
-        .replace_needed('libhidlbase.so', 'libhidlbase-v32.so')
-        .replace_needed('libbinder.so', 'libbinder-v32.so')
-        .replace_needed('libutils.so', 'libutils-v32.so')
-        .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so')
-        .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so'),
+    'vendor/lib64/mt6789/libdip_postproc.so': blob_fixup()
+        .add_needed('libdpframework_shim.so'),
     'vendor/lib64/hw/mt6789/android.hardware.camera.provider@2.6-impl-mediatek.so': blob_fixup()
         .replace_needed('libhidlbase.so', 'libhidlbase-v32.so')
         .replace_needed('libbinder.so', 'libbinder-v32.so')
@@ -78,7 +71,6 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libprotobuf-cpp-lite-3.9.1.so', 'libprotobuf-cpp-full-3.9.1.so')
         .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
     (
-        'vendor/lib64/mt6789/libaalservice.so',
         'vendor/lib64/mt6789/libcam.utils.sensorprovider.so',
         'vendor/lib64/liboplus_mtkcam_lightsensorprovider.so',
     ): blob_fixup()
@@ -89,18 +81,12 @@ blob_fixups: blob_fixups_user_type = {
         .binary_regex_replace(b'A2dpsuspendonly', b'A2dpSuspended\x00\x00')
         .binary_regex_replace(b'BTAudiosuspend', b'A2dpSuspended\x00'),
     (
-        'vendor/lib64/hw/sensors.mediatek.V2.0.so',
-        'vendor/lib64/libcodec2_mtk_c2store.so',
-        'vendor/lib64/libcodec2_vpp_qt_plugin.so',
-        'vendor/lib64/libcodec2_vpp_rs_plugin.so',
-    ): blob_fixup()
-        .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
-    (
         'vendor/lib64/libcodec2_mtk_vdec.so',
         'vendor/lib64/libcodec2_mtk_venc.so',
     ): blob_fixup()
-        .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so')
         .replace_needed('libformatter.so', 'libformatter_mtk.so'),
+    'vendor/lib64/hw/sensors.mediatek.V2.0.so': blob_fixup()
+        .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
     'vendor/bin/hw/android.hardware.security.keymint-service.trustonic': blob_fixup()
         .replace_needed('android.hardware.security.keymint-V1-ndk_platform.so', 'android.hardware.security.keymint-V1-ndk.so')
         .replace_needed('android.hardware.security.secureclock-V1-ndk_platform.so', 'android.hardware.security.secureclock-V1-ndk.so')
@@ -128,20 +114,6 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libtflite_mtk.so',
     ): blob_fixup()
         .add_needed('libbase_shim.so'),
-    'vendor/lib64/hw/hwcomposer.mtk_common.so': blob_fixup()
-        .add_needed('libprocessgroup_shim.so')
-        # HWCDisplay::beforePresent(): redirect invalid client target index (0xffffffff)
-        # from abort (0xd61c8) to the existing "no client target" skip path (0xd5748).
-        .binary_regex_replace(
-            b'\xff\x02\x06\x6b\x22\x33\x00\x54',
-            b'\xff\x02\x06\x6b\x22\xdf\xff\x54',
-        )
-        # setupHwcLayers(): replace abort() (0xd6dd0) on invalid HWLayer index with
-        # a branch to the loop-continue & sp<HWCLayer> release path (0xd6cb8).
-        .binary_regex_replace(
-            b'\x25\x2f\x01\x94\x0c\x30\x01\x94',
-            b'\x25\x2f\x01\x94\xba\xff\xff\x17',
-        ),
     (
         'vendor/lib64/mt6789/lib3a.flash.so',
         'vendor/lib64/mt6789/lib3a.ae.stat.so',

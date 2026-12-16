@@ -147,15 +147,18 @@ PRODUCT_VENDOR_PROPERTIES += \
 
 # Display
 PRODUCT_PACKAGES += \
-    android.hardware.graphics.composer@2.3-service \
     android.hardware.memtrack-service.mediatek
 
 PRODUCT_PACKAGES += \
+    android.hardware.drm.common-V1-ndk.vendor:64 \
     android.hardware.graphics.allocator@4.0.vendor:64 \
+    android.hardware.graphics.common-V5-ndk.vendor:64 \
+    android.hardware.graphics.common-V6-ndk.vendor:64 \
+    android.hardware.graphics.composer3-V4-ndk.vendor:64 \
     android.hardware.graphics.mapper@4.0.vendor:64 \
+    android.hardware.sensors-V2-ndk.vendor:64 \
     libdrm.vendor:64 \
-    libhwc2on1adapter:64 \
-    libhwc2onfbadapter:64
+    libgrallocusage.vendor:64
 
 # DRM
 PRODUCT_PACKAGES += \
@@ -266,8 +269,9 @@ PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \
 
 # Media
 PRODUCT_PACKAGES += \
-    android.hardware.media.c2-mtk-service \
     libcodec2_vndk.vendor:64 \
+    libcodec2_aidl.vendor:64 \
+    libcodec2_hal_common.vendor:64 \
     libeffects:64 \
     libeffectsconfig.vendor:64 \
     libavservices_minijail_vendor:64 \
@@ -399,6 +403,7 @@ PRODUCT_PACKAGES += \
 # Vendor compat / VNDK libs required for Android 12 GRF blobs on Android 17
 PRODUCT_PACKAGES += \
     libcamera_metadata_shim \
+    libdpframework_shim \
     libexpat.vendor \
     libunwindstack.vendor \
     libchrome.vendor:64 \
@@ -467,7 +472,6 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/lineage/interfaces/power-libperfmgr \
     hardware/google/interfaces \
     hardware/google/pixel/pixelstats \
-    $(LOCAL_PATH)/codec2 \
     hardware/google/pixel/power-libperfmgr
 
 # Compiler filter

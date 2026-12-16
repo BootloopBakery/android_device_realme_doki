@@ -17,3 +17,10 @@ cc_prebuilt_library_shared {
     compile_multilib: "64",
     check_elf_files: false,
 }
+
+cc_library_shared {
+    name: "libdpframework_shim",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["dpframework_shim.cpp"],
+}
