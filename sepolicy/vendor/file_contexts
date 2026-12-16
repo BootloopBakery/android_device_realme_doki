@@ -3,6 +3,7 @@
 /sys/devices/platform/soc/11017000.i2c/i2c-5/5-0053/power_supply/charger(/.*)?                  u:object_r:sysfs_batteryinfo:s0
 
 # Camera
+/mnt/vendor/persist/camera(/.*)?                                                                u:object_r:persist_camera_file:s0
 /data/vendor/anc_yuvnight/working_dir(/.*)?                                                     u:object_r:vendor_megvii_data_file:s0
 /data/vendor/arcsoft(/.*)?                                                                      u:object_r:vendor_arcsoft_data_file:s0
 

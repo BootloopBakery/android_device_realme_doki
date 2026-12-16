@@ -135,6 +135,12 @@ blob_fixups: blob_fixups_user_type = {
         .binary_regex_replace(
             b'\xff\x02\x06\x6b\x22\x33\x00\x54',
             b'\xff\x02\x06\x6b\x22\xdf\xff\x54',
+        )
+        # setupHwcLayers(): replace abort() (0xd6dd0) on invalid HWLayer index with
+        # a branch to the loop-continue & sp<HWCLayer> release path (0xd6cb8).
+        .binary_regex_replace(
+            b'\x25\x2f\x01\x94\x0c\x30\x01\x94',
+            b'\x25\x2f\x01\x94\xba\xff\xff\x17',
         ),
     (
         'vendor/lib64/mt6789/lib3a.flash.so',
