@@ -24,3 +24,12 @@ allow hal_power_default proc_touchpanel:dir r_dir_perms;
 allow hal_power_default proc_touchpanel:file rw_file_perms;
 # Allow libperfmgr to toggle FocalTech FT3518 double-tap-to-wake
 allow hal_power_default sysfs_tp_dt2w:file rw_file_perms;
+
+# Allow ADPF per-thread uclamp/scheduling boosts across apps, SF, HWC, and system_server
+typeattribute hal_power_default mlstrustedsubject;
+allow hal_power_default self:capability sys_nice;
+allow hal_power_default appdomain:process { getsched setsched };
+allow hal_power_default surfaceflinger:process { getsched setsched };
+allow hal_power_default hal_graphics_composer_default:process { getsched setsched };
+allow hal_power_default system_server:process { getsched setsched };
+allow hal_power_default proc_stat:file r_file_perms;

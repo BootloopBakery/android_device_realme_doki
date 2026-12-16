@@ -18,8 +18,10 @@ on property:init.svc.vendor.charger=running
     write /sys/devices/system/cpu/cpu7/online 0
 
 on property:vendor.all.modules.ready=1
-    write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor "reflex"
-    write /sys/devices/system/cpu/cpufreq/policy6/scaling_governor "reflex"
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor "schedutil"
+    write /sys/devices/system/cpu/cpufreq/policy6/scaling_governor "schedutil"
+    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/rate_limit_us 1000
+    write /sys/devices/system/cpu/cpufreq/policy6/schedutil/rate_limit_us 500
 
 on init
     write /sys/devices/platform/soc/11270000.ufshci/clkgate_enable 0
@@ -88,6 +90,10 @@ on property:sys.boot_completed=1
     write /sys/block/sda/queue/nr_requests 64
     write /sys/block/sdb/queue/nr_requests 64
     write /sys/block/sdc/queue/nr_requests 64
+    write /sys/block/mmcblk0/queue/read_ahead_kb 128
+    write /sys/block/sda/queue/read_ahead_kb 128
+    write /sys/block/sdb/queue/read_ahead_kb 128
+    write /sys/block/sdc/queue/read_ahead_kb 128
 
     # Enable ZRAM on boot_complete
     swapon_all /vendor/etc/fstab.mt6789
@@ -109,11 +115,14 @@ on property:sys.boot_completed=1
     write /dev/cpuctl/rt/cpu.shares 20480
 
     # system
+    write /dev/cpuctl/system/cpu.uclamp.max max
+    write /dev/cpuctl/system/cpu.uclamp.min 0
+    write /dev/cpuctl/system/cpu.uclamp.latency_sensitive 1
     write /dev/cpuctl/system/cpu.shares 20480
 
     # system-background
     # cap the max utilisation for system-background tasks to save power.
-    write /dev/cpuctl/system/cpu.uclamp.latency_sensitive 0
+    write /dev/cpuctl/system-background/cpu.uclamp.latency_sensitive 0
     write /dev/cpuctl/system-background/cpu.uclamp.max 60
     write /dev/cpuctl/system-background/cpu.uclamp.min 0
     write /dev/cpuctl/system-background/cpu.shares 1024
@@ -159,9 +168,9 @@ on property:sys.boot_completed=1
     write /dev/cpuctl/dex2oat/cpu.uclamp.min 0
     write /dev/cpuctl/dex2oat/cpu.shares 512
 
-    # Uclamp tuning
-    write /proc/sys/kernel/sched_util_clamp_min_rt_default 96
-    write /proc/sys/kernel/sched_util_clamp_min 128
+    # Uclamp tuning (keep system-wide uclamp.min cap at full 1024 for ADPF & SF)
+    write /proc/sys/kernel/sched_util_clamp_min_rt_default 128
+    write /proc/sys/kernel/sched_util_clamp_min 1024
 
     # Configure DVFS
     write /sys/kernel/ged/hal/dvfs_margin_value 130

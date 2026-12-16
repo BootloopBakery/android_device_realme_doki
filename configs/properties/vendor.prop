@@ -101,13 +101,12 @@ ro.surface_flinger.protected_contents=true
 ro.surface_flinger.uclamp.min=328
 ro.surface_flinger.use_color_management=true
 ro.surface_flinger.use_content_detection_for_refresh_rate=true
-service.sf.prime_shader_cache=0
+service.sf.prime_shader_cache=1
 persist.vendor.sys.mtkaal.function=0
 persist.vendor.sys.pq.disp.aal.bypass=1
 ro.surface_flinger.set_idle_timer_ms=3000
-ro.surface_flinger.set_touch_timer_ms=500
+ro.surface_flinger.set_touch_timer_ms=1500
 ro.surface_flinger.game_default_frame_rate_override=90
-debug.hwui.initialize_gl_always=1
 
 # Enable virtual A/B compression
 ro.virtual_ab.compression.threads=true
@@ -115,7 +114,6 @@ ro.virtual_ab.compression.threads=true
 # Graphics (SM-A175F Mali r54p1 + AIDL Allocator-V2 / IMapper 5.0)
 debug.graphics.game_default_frame_rate.disabled=true
 debug.mediatek.appgamepq_compress=1
-debug.sf.disable_client_composition_cache=1
 graphics.gpu.profiler.support=true
 ro.hardware.egl=mali
 ro.hardware.gralloc=common
@@ -138,7 +136,7 @@ ro.vendor.mtk_log_hide_gps=1
 
 # HWUI
 debug.hwui.use_hint_manager=true
-debug.hwui.target_cpu_time_percent=30
+debug.hwui.target_cpu_time_percent=60
 debug.sf.enable_adpf_cpu_hint=true
 
 # HWComposer
