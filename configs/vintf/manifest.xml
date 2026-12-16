@@ -38,15 +38,9 @@
         <transport>hwbinder</transport>
         <fqname>@2.3::ISoundTriggerHw/default</fqname>
     </hal>
-    <hal format="hidl">
-        <name>android.hardware.tetheroffload.config</name>
-        <transport>hwbinder</transport>
-        <fqname>@1.0::IOffloadConfig/default</fqname>
-    </hal>
-    <hal format="hidl">
-        <name>android.hardware.tetheroffload.control</name>
-        <transport>hwbinder</transport>
-        <fqname>@1.1::IOffloadControl/default</fqname>
+    <hal format="aidl">
+        <name>android.hardware.tetheroffload</name>
+        <fqname>IOffload/default</fqname>
     </hal>
     <hal format="hidl">
         <name>vendor.mediatek.hardware.aee</name>
@@ -123,10 +117,9 @@
         <fqname>@3.0::IMtkRadioEx/mtkSmartRatSwitch1</fqname>
         <fqname>@3.0::IMtkRadioEx/mtkSmartRatSwitch2</fqname>
     </hal>
-    <hal format="hidl">
+    <hal format="aidl">
         <name>vendor.mediatek.hardware.netdagent</name>
-        <transport>hwbinder</transport>
-        <fqname>@1.0::INetdagent/default</fqname>
+        <fqname>INetdagents/default</fqname>
     </hal>
     <hal format="aidl">
         <name>vendor.mediatek.hardware.nvram</name>
