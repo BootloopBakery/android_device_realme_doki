@@ -67,11 +67,6 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libhidlbase.so', 'libhidlbase-v32.so')
         .replace_needed('libbinder.so', 'libbinder-v32.so')
         .replace_needed('libutils.so', 'libutils-v32.so'),
-    'vendor/lib64/libwvhidl.so': blob_fixup()
-        .replace_needed('libprotobuf-cpp-lite-3.9.1.so', 'libprotobuf-cpp-full-3.9.1.so'),
-    'vendor/lib64/mediadrm/libwvdrmengine.so': blob_fixup()
-        .replace_needed('libprotobuf-cpp-lite-3.9.1.so', 'libprotobuf-cpp-full-3.9.1.so')
-        .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
     (
         'vendor/lib64/mt6789/libcam.utils.sensorprovider.so',
         'vendor/lib64/liboplus_mtkcam_lightsensorprovider.so',
@@ -82,11 +77,6 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so')
         .binary_regex_replace(b'A2dpsuspendonly', b'A2dpSuspended\x00\x00')
         .binary_regex_replace(b'BTAudiosuspend', b'A2dpSuspended\x00'),
-    (
-        'vendor/lib64/libcodec2_mtk_vdec.so',
-        'vendor/lib64/libcodec2_mtk_venc.so',
-    ): blob_fixup()
-        .replace_needed('libformatter.so', 'libformatter_mtk.so'),
     'vendor/lib64/hw/sensors.mediatek.V2.0.so': blob_fixup()
         .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
     'vendor/bin/hw/android.hardware.security.keymint-service.trustonic': blob_fixup()
@@ -99,7 +89,6 @@ blob_fixups: blob_fixups_user_type = {
     (
         'vendor/lib64/libspeech_enh_lib.so',
         'vendor/lib64/libalsautils-v32.so',
-        'vendor/lib64/libformatter_mtk.so',
         'vendor/lib64/hw/sound_trigger.primary.mt6789.so',
         'vendor/lib64/libnir_neon_driver_ndk.mtk.vndk.so',
     ): blob_fixup()
@@ -124,19 +113,6 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/mt6789/libaaa_ltm.so',
     ): blob_fixup()
         .add_needed('liblog.so'),
-    'vendor/lib64/mt6789/libneuron_adapter_mgvi.so': blob_fixup()
-        .clear_symbol_version('AHardwareBuffer_describe')
-        .clear_symbol_version('AHardwareBuffer_lock')
-        .clear_symbol_version('AHardwareBuffer_unlock'),
-    'vendor/lib64/mt6789/libneuralnetworks_sl_driver_mtk_prebuilt.so': blob_fixup()
-        .add_needed('libbase_shim.so')
-        .clear_symbol_version('AHardwareBuffer_allocate')
-        .clear_symbol_version('AHardwareBuffer_createFromHandle')
-        .clear_symbol_version('AHardwareBuffer_describe')
-        .clear_symbol_version('AHardwareBuffer_getNativeHandle')
-        .clear_symbol_version('AHardwareBuffer_lock')
-        .clear_symbol_version('AHardwareBuffer_release')
-        .clear_symbol_version('AHardwareBuffer_unlock'),
     'vendor/bin/hw/mtkfusionrild': blob_fixup()
         .add_needed('libutils-v32.so'),
     'vendor/lib64/librt_extamp_intf.so': blob_fixup()

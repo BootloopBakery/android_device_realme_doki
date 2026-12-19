@@ -1,8 +1,6 @@
 # Proprietary files for realme 10 4G (RMX3630 / MT6789)
-# Extracted from RMX3630 stock Android 14 (2025-12-01, GRF Android 12 vendor)
-
-# AAL
-vendor/lib64/libaal_cust.so
+# Default source: RMX3630 stock Android 14 (2025-12-01, GRF Android 12 vendor)
+# Hashes pin the prepared files in proprietary_vendor_realme_doki.
 
 # APU
 vendor/etc/vintf/manifest/manifest_apuware_apusys.xml
@@ -43,7 +41,6 @@ vendor/lib64/libaudiotoolkit_vendor.so
 vendor/lib64/libaurisysdemo.so
 vendor/lib64/libbessound_hd_mtk_vendor.so
 vendor/lib64/libblisrc32_vendor.so
-vendor/lib64/libbwc.so
 vendor/lib64/libcvsd_mtk.so
 vendor/lib64/libmsbc_mtk.so
 vendor/lib64/libmtklimiter_vendor.so
@@ -289,9 +286,11 @@ vendor/etc/audio_param/Volume_ParamUnitDesc.xml
 
 # Bluetooth
 vendor/etc/init/init.bt_drv.rc
-vendor/lib64/libbluetooth_mtk.so
-vendor/lib64/libbluetooth_mtk_pure.so
-vendor/lib64/libbt-vendor.so
+
+# Bluetooth - from Samsung Galaxy A17 4G (SM-A175F, A175FXXS8DZK4)
+vendor/lib64/libbluetooth_mtk.so|f00d7e9aa512d498373ef69b4f1b98cc5f05399b
+vendor/lib64/libbluetooth_mtk_pure.so|49e93aa3f6ce7ceeb20cb67d477d7d9520160565
+vendor/lib64/libbt-vendor.so|a267341b21af4a901a02e6bfdbd7557920c10a0f
 
 # Camera (RMX3630)
 vendor/lib64/hw/mt6789/android.hardware.camera.provider@2.6-impl-mediatek.so;SYMLINK=vendor/lib64/hw/android.hardware.camera.provider@2.6-impl-mediatek.so
@@ -428,7 +427,6 @@ vendor/lib64/mt6789/libaibc_tuning_p4.so;SYMLINK=vendor/lib64/libaibc_tuning_p4.
 vendor/lib64/mt6789/libaidepth_tuning.so;SYMLINK=vendor/lib64/libaidepth_tuning.so
 vendor/lib64/mt6789/libcam.afhal.so;SYMLINK=vendor/lib64/libcam.afhal.so
 vendor/lib64/mt6789/libcam.chdr.so;SYMLINK=vendor/lib64/libcam.chdr.so
-vendor/lib64/mt6789/libcam.feature_utils.so;SYMLINK=vendor/lib64/libcam.feature_utils.so
 vendor/lib64/mt6789/libcam.hal3a.cctsvr.so;SYMLINK=vendor/lib64/libcam.hal3a.cctsvr.so
 vendor/lib64/mt6789/libcam.hal3a.log.so;SYMLINK=vendor/lib64/libcam.hal3a.log.so
 vendor/lib64/mt6789/libcam.hal3a.v3.ae.so;SYMLINK=vendor/lib64/libcam.hal3a.v3.ae.so
@@ -447,7 +445,6 @@ vendor/lib64/mt6789/libcam.halisp.common.so;SYMLINK=vendor/lib64/libcam.halisp.c
 vendor/lib64/mt6789/libcam.halisp.so;SYMLINK=vendor/lib64/libcam.halisp.so
 vendor/lib64/mt6789/libcam.halsensor.hwintegration.so;SYMLINK=vendor/lib64/libcam.halsensor.hwintegration.so
 vendor/lib64/mt6789/libcam.halsensor.so;SYMLINK=vendor/lib64/libcam.halsensor.so
-vendor/lib64/mt6789/libcam.iopipe.so;SYMLINK=vendor/lib64/libcam.iopipe.so
 vendor/lib64/mt6789/libcam.isptuning.so;SYMLINK=vendor/lib64/libcam.isptuning.so
 vendor/lib64/mt6789/libcam.pdtblgen.so;SYMLINK=vendor/lib64/libcam.pdtblgen.so
 vendor/lib64/mt6789/libcam.tuning.cache.so;SYMLINK=vendor/lib64/libcam.tuning.cache.so
@@ -477,11 +474,8 @@ vendor/lib64/mt6789/libcameracustom.lens.so;SYMLINK=vendor/lib64/libcameracustom
 vendor/lib64/mt6789/libcameracustom.so;SYMLINK=vendor/lib64/libcameracustom.so
 vendor/lib64/mt6789/libdip_drv.so;SYMLINK=vendor/lib64/libdip_drv.so
 vendor/lib64/mt6789/libdip_imem.so;SYMLINK=vendor/lib64/libdip_imem.so
-vendor/lib64/mt6789/libdip_postproc.so;SYMLINK=vendor/lib64/libdip_postproc.so
 vendor/lib64/mt6789/libeffecthal.base.so;SYMLINK=vendor/lib64/libeffecthal.base.so
-vendor/lib64/mt6789/libfeature.face.so;SYMLINK=vendor/lib64/libfeature.face.so
 vendor/lib64/mt6789/libfeature.stereo.provider.so;SYMLINK=vendor/lib64/libfeature.stereo.provider.so
-vendor/lib64/mt6789/libfeature.vsdof.hal.so;SYMLINK=vendor/lib64/libfeature.vsdof.hal.so
 vendor/lib64/mt6789/libfeature_3dnr.so;SYMLINK=vendor/lib64/libfeature_3dnr.so
 vendor/lib64/mt6789/libfeature_eis.so;SYMLINK=vendor/lib64/libfeature_eis.so
 vendor/lib64/mt6789/libfeature_fsc.so;SYMLINK=vendor/lib64/libfeature_fsc.so
@@ -490,21 +484,14 @@ vendor/lib64/mt6789/libfeature_rss.so;SYMLINK=vendor/lib64/libfeature_rss.so
 vendor/lib64/mt6789/libfeatureiodrv_mem.so;SYMLINK=vendor/lib64/libfeatureiodrv_mem.so
 vendor/lib64/mt6789/libgpudataproducer.so;SYMLINK=vendor/lib64/libgpudataproducer.so
 vendor/lib64/mt6789/libimageio.so;SYMLINK=vendor/lib64/libimageio.so
-vendor/lib64/mt6789/libimageio_plat_drv.so;SYMLINK=vendor/lib64/libimageio_plat_drv.so
 vendor/lib64/mt6789/libimageio_plat_pipe.so;SYMLINK=vendor/lib64/libimageio_plat_pipe.so
 vendor/lib64/mt6789/liblpcnr.so;SYMLINK=vendor/lib64/liblpcnr.so
 vendor/lib64/mt6789/libmsnr.so;SYMLINK=vendor/lib64/libmsnr.so
 vendor/lib64/mt6789/libmtkcam.atmseventmgr.so;SYMLINK=vendor/lib64/libmtkcam.atmseventmgr.so
 vendor/lib64/mt6789/libmtkcam.eventcallback.so;SYMLINK=vendor/lib64/libmtkcam.eventcallback.so
-vendor/lib64/mt6789/libmtkcam.featurepipe.capture.so;SYMLINK=vendor/lib64/libmtkcam.featurepipe.capture.so
-vendor/lib64/mt6789/libmtkcam.featurepipe.depthmap.so;SYMLINK=vendor/lib64/libmtkcam.featurepipe.depthmap.so
-vendor/lib64/mt6789/libmtkcam.featurepipe.streaming.so;SYMLINK=vendor/lib64/libmtkcam.featurepipe.streaming.so
-vendor/lib64/mt6789/libmtkcam.featurepipe.vsdof_util.so;SYMLINK=vendor/lib64/libmtkcam.featurepipe.vsdof_util.so
 vendor/lib64/mt6789/libmtkcam.logicalmodule.so;SYMLINK=vendor/lib64/libmtkcam.logicalmodule.so
 vendor/lib64/mt6789/libmtkcam_3rdparty.core.so;SYMLINK=vendor/lib64/libmtkcam_3rdparty.core.so
 vendor/lib64/mt6789/libmtkcam_3rdparty.customer.so;SYMLINK=vendor/lib64/libmtkcam_3rdparty.customer.so
-vendor/lib64/mt6789/libmtkcam_3rdparty.mtk.so;SYMLINK=vendor/lib64/libmtkcam_3rdparty.mtk.so
-vendor/lib64/mt6789/libmtkcam_3rdparty.so;SYMLINK=vendor/lib64/libmtkcam_3rdparty.so
 vendor/lib64/mt6789/libmtkcam_calibration_convertor.so;SYMLINK=vendor/lib64/libmtkcam_calibration_convertor.so
 vendor/lib64/mt6789/libmtkcam_calibration_provider.so;SYMLINK=vendor/lib64/libmtkcam_calibration_provider.so
 vendor/lib64/mt6789/libmtkcam_debugutils.so;SYMLINK=vendor/lib64/libmtkcam_debugutils.so
@@ -516,19 +503,15 @@ vendor/lib64/mt6789/libmtkcam_device3_utils.so;SYMLINK=vendor/lib64/libmtkcam_de
 vendor/lib64/mt6789/libmtkcam_devicesessionpolicy.so;SYMLINK=vendor/lib64/libmtkcam_devicesessionpolicy.so
 vendor/lib64/mt6789/libmtkcam_diputils.so;SYMLINK=vendor/lib64/libmtkcam_diputils.so
 vendor/lib64/mt6789/libmtkcam_exif.so;SYMLINK=vendor/lib64/libmtkcam_exif.so
-vendor/lib64/mt6789/libmtkcam_fdvt.so;SYMLINK=vendor/lib64/libmtkcam_fdvt.so
 vendor/lib64/mt6789/libmtkcam_featurepolicy.so;SYMLINK=vendor/lib64/libmtkcam_featurepolicy.so
 vendor/lib64/mt6789/libmtkcam_featureutils.so;SYMLINK=vendor/lib64/libmtkcam_featureutils.so
 vendor/lib64/mt6789/libmtkcam_fwkutils.so;SYMLINK=vendor/lib64/libmtkcam_fwkutils.so
-vendor/lib64/mt6789/libmtkcam_grallocutils.so;SYMLINK=vendor/lib64/libmtkcam_grallocutils.so
-vendor/lib64/mt6789/libmtkcam_hwnode.so;SYMLINK=vendor/lib64/libmtkcam_hwnode.so
 vendor/lib64/mt6789/libmtkcam_hwutils.so;SYMLINK=vendor/lib64/libmtkcam_hwutils.so
 vendor/lib64/mt6789/libmtkcam_imem.so;SYMLINK=vendor/lib64/libmtkcam_imem.so
 vendor/lib64/mt6789/libmtkcam_imgbuf.so;SYMLINK=vendor/lib64/libmtkcam_imgbuf.so
 vendor/lib64/mt6789/libmtkcam_mapping_mgr.so;SYMLINK=vendor/lib64/libmtkcam_mapping_mgr.so
 vendor/lib64/mt6789/libmtkcam_metadata.so;SYMLINK=vendor/lib64/libmtkcam_metadata.so
 vendor/lib64/mt6789/libmtkcam_metastore.so;SYMLINK=vendor/lib64/libmtkcam_metastore.so
-vendor/lib64/mt6789/libmtkcam_mfb.so;SYMLINK=vendor/lib64/libmtkcam_mfb.so
 vendor/lib64/mt6789/libmtkcam_modulefactory_aaa.so;SYMLINK=vendor/lib64/libmtkcam_modulefactory_aaa.so
 vendor/lib64/mt6789/libmtkcam_modulefactory_custom.so;SYMLINK=vendor/lib64/libmtkcam_modulefactory_custom.so
 vendor/lib64/mt6789/libmtkcam_modulefactory_drv.so;SYMLINK=vendor/lib64/libmtkcam_modulefactory_drv.so
@@ -540,7 +523,6 @@ vendor/lib64/mt6789/libmtkcam_pipeline_fbm.so;SYMLINK=vendor/lib64/libmtkcam_pip
 vendor/lib64/mt6789/libmtkcam_pipelinemodel.so;SYMLINK=vendor/lib64/libmtkcam_pipelinemodel.so
 vendor/lib64/mt6789/libmtkcam_pipelinemodel_adapter.so;SYMLINK=vendor/lib64/libmtkcam_pipelinemodel_adapter.so
 vendor/lib64/mt6789/libmtkcam_pipelinemodel_capture.so;SYMLINK=vendor/lib64/libmtkcam_pipelinemodel_capture.so
-vendor/lib64/mt6789/libmtkcam_pipelinemodel_isp.so;SYMLINK=vendor/lib64/libmtkcam_pipelinemodel_isp.so
 vendor/lib64/mt6789/libmtkcam_pipelinemodel_session.so;SYMLINK=vendor/lib64/libmtkcam_pipelinemodel_session.so
 vendor/lib64/mt6789/libmtkcam_pipelinemodel_utils.so;SYMLINK=vendor/lib64/libmtkcam_pipelinemodel_utils.so
 vendor/lib64/mt6789/libmtkcam_pipelinemodel_zsl.so;SYMLINK=vendor/lib64/libmtkcam_pipelinemodel_zsl.so
@@ -576,108 +558,142 @@ vendor/lib64/mt6789/sc201cs_mipi_mono_adoki_tuning.so;SYMLINK=vendor/lib64/sc201
 vendor/lib64/mt6789/sc201cs_mipi_mono_doki_IdxMgr.so;SYMLINK=vendor/lib64/sc201cs_mipi_mono_doki_IdxMgr.so
 vendor/lib64/mt6789/sc201cs_mipi_mono_doki_tuning.so;SYMLINK=vendor/lib64/sc201cs_mipi_mono_doki_tuning.so
 
+# Camera (RMX3630) - patched to use libdpframework_cam and libaiselector_cam
+vendor/lib64/libmtkcam_3rdparty.arc.sateis.custom.so|2b291a84b80b208cca46bb4890b91cdc8f644a58
+vendor/lib64/libmtkcam_3rdparty.arc.sateis.so|2ec08a72ba9dbc0811a9019b4cf7f8feb439c73a
+vendor/lib64/mt6789/libaiselector_cam.so;SYMLINK=vendor/lib64/libaiselector_cam.so|7a06fbf940733b411e845c12a37da0eb1ac472ac
+vendor/lib64/mt6789/libcam.feature_utils.so;SYMLINK=vendor/lib64/libcam.feature_utils.so|4205c4ff62ce00dca7767ea0220a0e00821660a9
+vendor/lib64/mt6789/libcam.iopipe.so;SYMLINK=vendor/lib64/libcam.iopipe.so|76a911fffaf9003179a9e253059a4d8995edd73f
+vendor/lib64/mt6789/libdip_postproc.so;SYMLINK=vendor/lib64/libdip_postproc.so|dc66d114ef35453af54a46634a647eeecb44fa67
+vendor/lib64/mt6789/libdpframework_cam.so;SYMLINK=vendor/lib64/libdpframework_cam.so|83c87d150ea9d52522c10631908b69a4d62f85f6
+vendor/lib64/mt6789/libfeature.face.so;SYMLINK=vendor/lib64/libfeature.face.so|05e8ca7a2aeeb39804438f2e600440f5b8731f02
+vendor/lib64/mt6789/libfeature.vsdof.hal.so;SYMLINK=vendor/lib64/libfeature.vsdof.hal.so|c66febf2f9fa912477a682d630059bafad9679cb
+vendor/lib64/mt6789/libimageio_plat_drv.so;SYMLINK=vendor/lib64/libimageio_plat_drv.so|27286f7d73911bf8a41268f949736dde740779d8
+vendor/lib64/mt6789/libmtkcam.featurepipe.capture.so;SYMLINK=vendor/lib64/libmtkcam.featurepipe.capture.so|877b0d66415ad0199f64bd49070108d326529c11
+vendor/lib64/mt6789/libmtkcam.featurepipe.depthmap.so;SYMLINK=vendor/lib64/libmtkcam.featurepipe.depthmap.so|239b5c234b9cd8a1c47fc70f1db8b8642ad0f637
+vendor/lib64/mt6789/libmtkcam.featurepipe.streaming.so;SYMLINK=vendor/lib64/libmtkcam.featurepipe.streaming.so|3cc9b32fe7b2cca1b802d828febbfea29d0070b5
+vendor/lib64/mt6789/libmtkcam.featurepipe.vsdof_util.so;SYMLINK=vendor/lib64/libmtkcam.featurepipe.vsdof_util.so|42bfded84134f5129a078c9500f76cd3581d5892
+vendor/lib64/mt6789/libmtkcam_3rdparty.mtk.so;SYMLINK=vendor/lib64/libmtkcam_3rdparty.mtk.so|7a09c6ea30cdfb52867360c2ef680b4f3ae4cb78
+vendor/lib64/mt6789/libmtkcam_3rdparty.so;SYMLINK=vendor/lib64/libmtkcam_3rdparty.so|a0f828d39ea5fe9cea253a08edf4a76216a2beca
+vendor/lib64/mt6789/libmtkcam_fdvt.so;SYMLINK=vendor/lib64/libmtkcam_fdvt.so|3e0feac431e10b4a9eff1943e2b7c31136d5a7e2
+vendor/lib64/mt6789/libmtkcam_hwnode.so;SYMLINK=vendor/lib64/libmtkcam_hwnode.so|d0d00aca70a0a21317a2181bcece2ea0161ddccf
+vendor/lib64/mt6789/libmtkcam_mfb.so;SYMLINK=vendor/lib64/libmtkcam_mfb.so|5d785b67f01ca8e5c82f2aff109dfdcb9501c5ae
+vendor/lib64/mt6789/libmtkcam_pipelinemodel_isp.so;SYMLINK=vendor/lib64/libmtkcam_pipelinemodel_isp.so|039c453f746b92469eae18b7555a71cffb68426e
+
 # Camera (bin)
 vendor/bin/hw/mt6789/camerahalserver;SYMLINK=vendor/bin/hw/camerahalserver
 vendor/etc/init/camerahalserver.rc
 vendor/etc/vintf/manifest/manifest_cameraprovider.xml
 
 # Connectivity
-vendor/bin/wmt_launcher
-vendor/bin/wmt_loader
 vendor/etc/init/init.wmt_drv.rc
+
+# Connectivity (WMT) - from Samsung Galaxy A17 4G (SM-A175F, A175FXXS8DZK4)
+vendor/bin/wmt_launcher|da02613fa7fae72513940bfd447a79fd20a6919e
+vendor/bin/wmt_loader|cf4a6e8fb6b3379d1b9040162b6e145b74a7b913
 
 # DRM
 odm/lib64/liboemcrypto.so;SYMLINK=vendor/lib64/liboemcrypto.so
-vendor/bin/hw/android.hardware.drm@1.4-service.widevine
-vendor/etc/init/android.hardware.drm@1.4-service.widevine.rc
-vendor/etc/vintf/manifest/manifest_android.hardware.drm@1.4-service.widevine.xml
 vendor/lib64/libtlcWidevineModularDrm.so
 vendor/lib64/liburee_meta_drmkeyinstall.so
-vendor/lib64/libwvhidl.so
-vendor/lib64/mediadrm/libwvdrmengine.so
+
+# DRM (Widevine) - from Samsung Galaxy A17 4G (SM-A175F)
+vendor/apex/com.google.android.widevine.nonupdatable.apex|429f636aeb54d37f736a7ddcf44367ec86910821
 
 # DRVB
 vendor/lib/mt6789/libmtk_drvb.so;SYMLINK=vendor/lib/libmtk_drvb.so
-vendor/lib64/mt6789/libmtk_drvb.so;SYMLINK=vendor/lib64/libmtk_drvb.so
+
+# DRVB - from Samsung Galaxy A17 4G (SM-A175F, A175FXXS8DZK4)
+vendor/lib64/mt6789/libmtk_drvb.so;SYMLINK=vendor/lib64/libmtk_drvb.so|d3bcc17d5422f7a5be0a524c31bc9df011ecdf73
 
 # Display
-vendor/bin/hw/mt6789/android.hardware.graphics.allocator@4.0-service-mediatek.mt6789
 vendor/etc/AbnormalDisplayLog_dynamic.xml
 vendor/etc/VideoLog_dynamic.xml
-vendor/etc/init/android.hardware.graphics.allocator@4.0-service-mediatek.rc
-vendor/etc/vintf/manifest/manifest_hwcomposer.xml
 vendor/lib/egl/egl.cfg
 vendor/lib/mt6789/arm.graphics-V1-ndk_platform.so;SYMLINK=vendor/lib/arm.graphics-V1-ndk_platform.so
-vendor/lib64/hw/hwcomposer.mtk_common.so
-vendor/lib64/hw/mt6789/android.hardware.graphics.allocator@4.0-impl-mediatek.so;SYMLINK=vendor/lib64/hw/android.hardware.graphics.allocator@4.0-impl-mediatek.so
-vendor/lib64/hw/mt6789/android.hardware.graphics.mapper@4.0-impl-mediatek.so;SYMLINK=vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so
 vendor/lib64/libOpenCL.so
 vendor/lib64/libVkLayer_mtk_rt_sdk.so
-vendor/lib64/libcomposer_ext.so
-vendor/lib64/libged.so
-vendor/lib64/libgpu_aux.so
-vendor/lib64/libgpud.so
-vendor/lib64/libmml.so
 vendor/lib64/libmmprofile.so
 vendor/lib64/libudf.so
-vendor/lib64/mt6789/libaiselector.so;SYMLINK=vendor/lib64/libaiselector.so
-vendor/lib64/mt6789/libdpframework.so;SYMLINK=vendor/lib64/libdpframework.so
 vendor/lib64/mt6789/libnir_neon_driver.so;SYMLINK=vendor/lib64/libnir_neon_driver.so
-vendor/lib64/vendor.mediatek.hardware.composer_ext@1.0.so
 vendor/priv-app/GpuGameDriver.mt6789/GpuGameDriver.mt6789.apk
 
-# Display (AAL)
-vendor/lib64/libaal_mtk.so
-vendor/lib64/mt6789/libaal_cust_func.so;SYMLINK=vendor/lib64/libaal_cust_func.so
-vendor/lib64/mt6789/libaalservice.so;SYMLINK=vendor/lib64/libaalservice.so
+# Display (AAL) - from Samsung Galaxy A17 4G (SM-A175F, A175FXXS8DZK4)
+vendor/lib64/libaal_cust.so|9ea24bff1958626291a7cc2652cc09005f1639c8
+vendor/lib64/libaal_sec.so|d2cb205d82489b58d811421c020ca52b1d70a294
+vendor/lib64/mt6789/libaal_cust_func.so;SYMLINK=vendor/lib64/libaal_cust_func.so|e88fe90755cec1424c2eaab1114f1f4a93070210
+
+# Display (Composer) - from Samsung Galaxy A17 4G (SM-A175F, A175FXXS8DZK4)
+vendor/bin/hw/android.hardware.graphics.composer@3.4-service|bbae68ef15f31cd27653a3e0acd82c058a29f41f
+vendor/etc/init/android.hardware.graphics.composer@3.4-service.rc|e12f65741d96fb3d7d48eee62b951bd6bb77bbdf
+vendor/etc/vintf/manifest/manifest_hwcomposer.xml|ecf28cebe9b9c241940d89f124fa70ea44b848d8
+vendor/lib64/hw/hwcomposer.mtk_common.so;DISABLE_CHECKELF|49bebdab361a563179508b951045725ef2e04773
+vendor/lib64/libcomposer_ext.so|6b55277299772d5d918d2a0df8c3bf3c5a7b4572
+vendor/lib64/vendor.mediatek.hardware.composer_ext-V1-ndk.so|b9b9b4e52ebff39ba6301a01b02acbbe4df8f9e7
+vendor/lib64/vendor.mediatek.hardware.composer_ext@1.0.so|18e194246f4cfe9d7be8dcf221f06bea494ccecd
+vendor/lib64/vendor.mediatek.hardware.graphics-V1-ndk.so|7dc324a0b09de8f535832ffa14842f77264529b8
+
+# Display (Gralloc) - from Samsung Galaxy A17 4G (SM-A175F, A175FXXS8DZK4)
+vendor/bin/hw/mt6789/android.hardware.graphics.allocator-V2-service-mediatek.mt6789;DISABLE_CHECKELF;SYMLINK=vendor/bin/hw/android.hardware.graphics.allocator-V2-service-mediatek,vendor/bin/hw/android.hardware.graphics.allocator-V2-service-mediatek.mt6789|a5f313526b3a070b9dfbc76f1bf28143a14d0af5
+vendor/etc/gralloc/cam.xml|3880e0062bb4224ce3dba9fa13f2f8a7a207bba2
+vendor/etc/gralloc/dpu.xml|aa13c04333af8349ef09a8989d472fc429f4f929
+vendor/etc/gralloc/dpu_aeu.xml|0fcf366f6d6177d48dcfcf1f564af680943dc7d2
+vendor/etc/gralloc/gpu.xml|c8cf91f52f11997cb95b2c2bf67f014906ffb492
+vendor/etc/gralloc/vpu.xml|054618fcfad811d8d0078cb52bb38b83e54b465f
+vendor/etc/init/android.hardware.graphics.allocator-V2-service-mediatek.rc|19c2f3bed5d39615b74c80104b17cde2b0247b70
+vendor/etc/vintf/manifest/manifest_allocator.xml|90aafa80ba997f742158db6814b62e7aab96831b
+vendor/etc/vintf/manifest/mapper.mediatek.xml|fc47329ecf82724cbfd5a3da69d45883978d5260
+vendor/lib64/hw/mt6789/android.hardware.graphics.allocator-V2-mediatek.so;DISABLE_CHECKELF;SYMLINK=vendor/lib64/hw/android.hardware.graphics.allocator-V2-mediatek.so|575223cd4641da6016e4d73c13a0dd6780226225
+vendor/lib64/hw/mt6789/mapper.mediatek.so;DISABLE_CHECKELF;SYMLINK=vendor/lib64/hw/mapper.mediatek.so|41ae8adc03b37e62ccb0f5649cde0496808a8e73
+vendor/lib64/libgralloc_extra.so|6ccef57a054833e1d27c36ed9699a7fa2c11d4e8
+vendor/lib64/libgralloc_metadata.so|1b0f763dd7c47dd9633662c76e04c7f2a6ebd523
+vendor/lib64/libgralloctypes_mtk.so|c859d18e49ab9cb1dd0e1d63d8b20dc9ae1c4545
+vendor/lib64/mt6789/libmtkcam_grallocutils.so;DISABLE_CHECKELF;SYMLINK=vendor/lib64/libmtkcam_grallocutils.so|56b7693a6be5a5619edb7e53d30ad937b0b53c34
 
 # Display (Mali)
-vendor/lib64/hw/mt6789/gralloc.common.so;SYMLINK=vendor/lib64/hw/gralloc.common.so
-vendor/lib64/libgralloc_extra.so
-vendor/lib64/libgralloc_metadata.so
-vendor/lib64/libgralloctypes_mtk.so
 vendor/lib64/mt6789/arm.graphics-V1-ndk_platform.so;SYMLINK=vendor/lib64/arm.graphics-V1-ndk_platform.so
 
-# Display (Mali) - from XT2513-1_KANSAS_OPENLA_15_V1VK35.22-125_subsidy-DEFAULT_regulatory-DEFAULT_cid50_CFC
-vendor/lib64/egl/mt6835/libGLES_mali.so:vendor/lib64/egl/mt6789/libGLES_mali.so;SYMLINK=vendor/lib64/egl/libGLES_mali.so|0d7ee65504a0bedc798b900cbb96f41b6b88b038
-vendor/lib64/hw/mt6835/vulkan.mali.so:vendor/lib64/hw/mt6789/vulkan.mali.so;SYMLINK=vendor/lib64/hw/vulkan.mali.so|a85b914d28400ecf0e9532840e57e844cc13739a
-vendor/etc/gralloc/cam.xml|f6cb02f33dd9f1aadb0a829281ad488729ea2106
-vendor/etc/gralloc/dpu.xml|5be2bc6cd7c0ca4de485db54f0e06ccb9f57ab0c
-vendor/etc/gralloc/dpu_aeu.xml|94355caa28c4d7609a53db8ed9ba179370c991b5
-vendor/etc/gralloc/gpu.xml|0f6cc052e256cbf18caa0972a88766f4a14a0cd6
-vendor/etc/gralloc/vpu.xml|df22091da7830747f2eeba1a00faf0b87bcb0402
-vendor/etc/mali_platform.config|94ff34a831e05876d8af800f09847c5f2a336bcd
+# Display (Mali) - from Samsung Galaxy A17 4G (SM-A175F, A175FXXS8DZK4)
+vendor/bin/hw/vendor.mediatek.hardware.gpuserv-service|041de34d5c551ddefc30602256c8c588fd2defa4
+vendor/etc/init/gpuserv-default.rc|b3fdd78e4ca2e518cd686bb1e2096c476672ff7a
+vendor/etc/mali_platform.config|0f947677be34d18bfd2779693fd1c490324ca5cc
+vendor/lib64/egl/mt6789/libGLES_mali.so;SYMLINK=vendor/lib64/egl/libGLES_mali.so|291ad01ba77a6178d733d011f758dfdda30e03d5
+vendor/lib64/hw/mt6789/vulkan.mali.so;SYMLINK=vendor/lib64/hw/vulkan.mali.so|fa5b1a86336b0d2c51034aa71bb0e9d56c980eea
+vendor/lib64/libged.so|43639d31e063eeb18c6da0551c00cab8a8012c3d
+vendor/lib64/libgpu_aux.so|631e216c3f78bc08095b9e318071dc0e69094598
+vendor/lib64/libgpud.so;DISABLE_CHECKELF|dd091d2e443ca2213e48b86e1b170e9459a0f57d
+vendor/lib64/libmtkgpuserv.so|f34f14b0d99a55ae34f705fdeae56ae04f041e48
+vendor/lib64/mt6789/arm.graphics-V5-ndk.so;SYMLINK=vendor/lib64/arm.graphics-V5-ndk.so|2179850b6b65dac4d3261c4145ddefe117944b1d
+vendor/lib64/mt6789/libmtk_mali_user.so;SYMLINK=vendor/lib64/libmtk_mali_user.so|c1d70c49b1064d4d947602e18f39699ba1a1ae8a
 
-# Display (Mali) - from Nothing Phone (2a) (Pacman-B4.0-260225-1817).
-vendor/lib64/mt6886/arm.graphics-V3-ndk.so:vendor/lib64/mt6789/arm.graphics-V3-ndk.so;SYMLINK=vendor/lib64/arm.graphics-V3-ndk.so|34a267b511f2ac56573c2ea66deee9cb739eac37
-vendor/lib64/libarm_egl_properties_sysprop.so|a5b4216f63c4539a1a95379a38aee8c94bd39548
-vendor/lib64/libarm_gralloc_properties_sysprop.so|76e7e5f8d879afc15e17902c87acfb33fed9bef6
-vendor/lib64/liblibarm_mali_config_sysprops.so|eca4cde8c0b75288a8af6a63a2edb2b47f58b163
+# Display (Media Data Path) - from Samsung Galaxy A17 4G (SM-A175F, A175FXXS8DZK4)
+vendor/lib64/libdpframework.so|0ba9df6fae46a27dee3c3f4cf7ac29d8a423098b
+vendor/lib64/libmml.so|49d43846e68a4681da940eeee0ffc971116c1d73
+vendor/lib64/mt6789/libaiselector.so;SYMLINK=vendor/lib64/libaiselector.so|79af5781c10851ccff701b89ff19ee3af9616b05
 
 # Display (PQ)
-vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service
-vendor/etc/init/vendor.mediatek.hardware.pq@2.2-service.rc
-vendor/lib64/hw/mt6789/vendor.mediatek.hardware.pq@2.15-impl.so;SYMLINK=vendor/lib64/hw/vendor.mediatek.hardware.pq@2.15-impl.so
-vendor/lib64/libpqframework.so
-vendor/lib64/mt6789/libpq_cust_base.so;SYMLINK=vendor/lib64/libpq_cust_base.so
 vendor/lib64/mt6789/libpq_prot.so;SYMLINK=vendor/lib64/libpq_prot.so
-vendor/lib64/mt6789/libpqparamparser.so;SYMLINK=vendor/lib64/libpqparamparser.so
 vendor/lib64/vendor.mediatek.hardware.pq@2.0.so
-vendor/lib64/vendor.mediatek.hardware.pq@2.1.so
-vendor/lib64/vendor.mediatek.hardware.pq@2.10.so
-vendor/lib64/vendor.mediatek.hardware.pq@2.11.so
-vendor/lib64/vendor.mediatek.hardware.pq@2.12.so
-vendor/lib64/vendor.mediatek.hardware.pq@2.13.so
-vendor/lib64/vendor.mediatek.hardware.pq@2.14.so
-vendor/lib64/vendor.mediatek.hardware.pq@2.15.so
-vendor/lib64/vendor.mediatek.hardware.pq@2.2.so
-vendor/lib64/vendor.mediatek.hardware.pq@2.3.so
-vendor/lib64/vendor.mediatek.hardware.pq@2.4.so
-vendor/lib64/vendor.mediatek.hardware.pq@2.5.so
-vendor/lib64/vendor.mediatek.hardware.pq@2.6.so
-vendor/lib64/vendor.mediatek.hardware.pq@2.7.so
-vendor/lib64/vendor.mediatek.hardware.pq@2.8.so
-vendor/lib64/vendor.mediatek.hardware.pq@2.9.so
+
+# Display (PQ) - from Samsung Galaxy A17 4G (SM-A175F, A175FXXS8DZK4)
+vendor/bin/hw/vendor.mediatek.hardware.pq_aidl-service|b4fa57cfd4e1b107c19e2db1cb94512930085b58
+vendor/etc/cust_pq.xml|db8a3c0d18b78f608aa8983b21adb15623140f1d
+vendor/etc/init/vendor.mediatek.hardware.pq_aidl-service.rc|e926376f0364810a6f0c1134d27c397454790d41
+vendor/etc/pq_flag.xml|c2afdf25d1e5dd40458ab8c25c9167cb658bf231
+vendor/lib64/hw/mt6789/vendor.mediatek.hardware.pq_aidl-impl.so;DISABLE_CHECKELF;SYMLINK=vendor/lib64/hw/vendor.mediatek.hardware.pq_aidl-impl.so|063373e689770e2daabc159554b844ed0091a404
+vendor/lib64/libpqframework.so|f009aef284865cc1a9bdb22fd66104aee34627d3
+vendor/lib64/libpqhdrmetaparser.so|5056215d22a59b1e2856f02b997260bd59c23391
+vendor/lib64/libpqsharememory.so|5030a62e191fbfeabcc55a45a6147f3d503c6f41
+vendor/lib64/libpqtuning.so|1b2b2bd6adc62d43cfae0d3022ba5f7a21e4275f
+vendor/lib64/libpqxmlflagparser.so|d17a0c246850b85a8ec0ca9dc868900f25683868
+vendor/lib64/libpqxmlparser.so|3daa0f3eab97c820ac8b6af6545d35982050a44d
+vendor/lib64/libsdrparser.so|d04b38f03f822090d953f602a7ad1699795cc658
+vendor/lib64/libsilkybrightnesscore.so|bfdac6b7bbe919c1250ab217b7c60e8d570efd49
+vendor/lib64/mt6789/libpq_cust_base.so;SYMLINK=vendor/lib64/libpq_cust_base.so|f6ac3762ee653e4cc947e6d3f414f6861059ca60
+vendor/lib64/mt6789/libpq_sec.so;SYMLINK=vendor/lib64/libpq_sec.so|7fb3da0826a6d90389bcb1f64d041a3eee8ee7ef
+vendor/lib64/mt6789/libpqparamparser.so;SYMLINK=vendor/lib64/libpqparamparser.so|15d4db0881d6950f44e5be0e5344454cb6a865c1
+vendor/lib64/vendor.mediatek.hardware.mmlpq-V3-ndk.so|7af70f05288761fd71c1ce744135045095582d37
+vendor/lib64/vendor.mediatek.hardware.pq_aidl-V7-ndk.so;DISABLE_CHECKELF|230036368b4d310065a4ecde8445c242babfaa5a
 
 # Fingerprint (OPLUS Goodix GF3956)
 odm/bin/hw/vendor.oplus.hardware.biometrics.fingerprint@2.1-service
@@ -690,8 +706,6 @@ odm/lib64/vendor.oplus.hardware.osense.client-V1-ndk_platform.so
 
 # Firmware
 vendor/firmware/BT_FW.cfg
-vendor/firmware/WIFI_RAM_CODE_soc2_2_1d_1.bin
-vendor/firmware/WIFI_RAM_CODE_soc2_2_1e_1.bin
 vendor/firmware/WMT_SOC.cfg
 vendor/firmware/fm_cust.cfg
 vendor/firmware/gt9886_cfg_6781v01.bin
@@ -743,14 +757,18 @@ vendor/firmware/novatek_ts_fw_tm.bin
 vendor/firmware/remoteproc_scp
 vendor/firmware/sipa.bin
 odm/firmware/sipa.bin
-vendor/firmware/soc2_2_ram_bt_1d_1_hdr.bin
-vendor/firmware/soc2_2_ram_bt_1e_1_hdr.bin
-vendor/firmware/soc2_2_ram_mcu_1d_1_hdr.bin
-vendor/firmware/soc2_2_ram_mcu_1e_1_hdr.bin
-vendor/firmware/soc2_2_ram_wifi_1d_1_hdr.bin
-vendor/firmware/soc2_2_ram_wifi_1e_1_hdr.bin
 vendor/firmware/soc_fm_v1_coeff.bin
 vendor/firmware/soc_fm_v1_patch.bin
+
+# Firmware (Wi-Fi, Bluetooth and MCU) - from Samsung Galaxy A17 4G (SM-A175F, A175FXXS8DZK4)
+vendor/firmware/WIFI_RAM_CODE_soc2_2_1d_1.bin|460aad89a425de3b636a4c3b6b165740cfab4a51
+vendor/firmware/WIFI_RAM_CODE_soc2_2_1e_1.bin|f386b2afb490480ea504eed3c2ba2049d3d83852
+vendor/firmware/soc2_2_ram_bt_1d_1_hdr.bin|7a8648520ec6ea38701b5e31493045fda9d802f5
+vendor/firmware/soc2_2_ram_bt_1e_1_hdr.bin|d6fc0b1853e90cbb159dfd75878e223d65a8b0de
+vendor/firmware/soc2_2_ram_mcu_1d_1_hdr.bin|816676e9e1a3803bd116d65416a13ad04e644a4d
+vendor/firmware/soc2_2_ram_mcu_1e_1_hdr.bin|275c53f5480a9fd9d7f4a0c0b76e451a639905e9
+vendor/firmware/soc2_2_ram_wifi_1d_1_hdr.bin|5e11686cbaedb0b8f74fae3073cf471c95d0ab91
+vendor/firmware/soc2_2_ram_wifi_1e_1_hdr.bin|1527f9a5a4f6003f153aa8c43d0fb17a5925451c
 
 # Fuelgauge
 vendor/bin/fuelgauged
@@ -826,44 +844,54 @@ vendor/etc/vintf/manifest/android.hardware.security.secureclock-service.trustoni
 vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.trustonic.xml
 
 # MMAGENT
-vendor/bin/hw/vendor.mediatek.hardware.mmagent@1.1-service
-vendor/etc/init/vendor.mediatek.hardware.mmagent@1.1-service.rc
-vendor/lib64/libmmagent.so
 vendor/lib64/vendor.mediatek.hardware.mmagent@1.0.so
-vendor/lib64/vendor.mediatek.hardware.mmagent@1.1.so
 
-# MMS
-vendor/bin/hw/vendor.mediatek.hardware.mms@1.6-service
-vendor/etc/init/vendor.mediatek.hardware.mms@1.6-service.rc
-vendor/lib64/hw/vendor.mediatek.hardware.mms@1.6-impl.so
-vendor/lib64/vendor.mediatek.hardware.mms@1.0.so
-vendor/lib64/vendor.mediatek.hardware.mms@1.1.so
-vendor/lib64/vendor.mediatek.hardware.mms@1.2.so
-vendor/lib64/vendor.mediatek.hardware.mms@1.3.so
-vendor/lib64/vendor.mediatek.hardware.mms@1.4.so
-vendor/lib64/vendor.mediatek.hardware.mms@1.5.so
-vendor/lib64/vendor.mediatek.hardware.mms@1.6.so
+# MMAGENT - from Samsung Galaxy A17 4G (SM-A175F, A175FXXS8DZK4)
+vendor/bin/hw/vendor.mediatek.hardware.mmagent-service|dc16e563b08e3ccdccda3ffce1ebcacace9a7a91
+vendor/etc/init/vendor.mediatek.hardware.mmagent-service.rc|60129243f91e8d279a5281421fd89fe9c5a8bcc2
+vendor/lib64/libmmagent.so|5b66311ef2c290be54f26d7cea99b22f6c0a9c9f
+vendor/lib64/vendor.mediatek.hardware.mmagent-V1-ndk.so|b1e7e9f9a0fdd02e44ecdf2b9d715d5ce2401382
+
+# MMS - from Samsung Galaxy A17 4G (SM-A175F, A175FXXS8DZK4)
+vendor/bin/hw/vendor.mediatek.hardware.mms-service|f636a6fbab0e058e1ee73e8bc827e966026d9484
+vendor/etc/init/vendor.mediatek.hardware.mms-service.rc|828701a52fb64c19137b415794b6a67f904d5ef9
+vendor/lib64/vendor.mediatek.hardware.mms-V1-ndk.so|0d5b441e3718e22a761eb49e97622683b77900ec
 
 # Media
-vendor/bin/mt6789/v3avpud.mt6789;SYMLINK=vendor/bin/v3avpud
-vendor/etc/init/v3avpud.rc
 vendor/lib/libvcodec_oal.so;DISABLE_CHECKELF
 vendor/lib/libvcodec_utility_plat.mt6789.so
 vendor/lib/libvcodecdrv_header_stub.so
 vendor/lib/mt6789/libvcodec_utility.so;SYMLINK=vendor/lib/libvcodec_utility.so
-vendor/lib/mt6789/libvcodec_utility_v3a.so;SYMLINK=vendor/lib/libvcodec_utility_v3a.so
 vendor/lib/mt6789/libvcodecdrv.so;SYMLINK=vendor/lib/libvcodecdrv.so
-vendor/lib/mt6789/libvcodecdrv_v3a.so;SYMLINK=vendor/lib/libvcodecdrv_v3a.so
-vendor/lib/mt6789/libvpudv3a_vcodec.so;SYMLINK=vendor/lib/libvpudv3a_vcodec.so
 vendor/lib64/libvpu.so
 
-# Media (C2)
-vendor/lib64/libcodec2_mtk_c2store.so
-vendor/lib64/libcodec2_mtk_vdec.so
-vendor/lib64/libcodec2_mtk_venc.so
-vendor/lib64/libcodec2_vpp_qt_plugin.so
-vendor/lib64/libcodec2_vpp_rs_plugin.so
-vendor/lib64/libformatter.so:vendor/lib64/libformatter_mtk.so;FIX_SONAME
+# Media (VPU) - from Samsung Galaxy A17 4G (SM-A175F, A175FXXS8DZK4)
+vendor/bin/mt6789/v3avpud-64b.mt6789;SYMLINK=vendor/bin/v3avpud-64b|fdc3a6f1a60d43c1705a902698ee8851d3b10b88
+vendor/etc/init/v3avpud-64b.rc|e698b48f6870197c6f687afd202d4ed3305de248
+vendor/lib64/mt6789/libvcodec_utility_v3a.so;SYMLINK=vendor/lib64/libvcodec_utility_v3a.so|2e89995cb676cd77239bcda4ce723a38f226a217
+vendor/lib64/mt6789/libvcodecdrv_v3a.so;SYMLINK=vendor/lib64/libvcodecdrv_v3a.so|75ad757642af1722a862e38679582392a3d7d7d9
+vendor/lib64/mt6789/libvpudv3a_vcodec.so;SYMLINK=vendor/lib64/libvpudv3a_vcodec.so|e2efe5fc294a7f5e07c6b34eff1326b66469ba2e
+
+# Media (C2) - from Samsung Galaxy A17 4G (SM-A175F, A175FXXS8DZK4)
+vendor/bin/hw/android.hardware.media.c2-mediatek-64b|2613501c78cde8105f86ed5fe9e6312df743ead5
+vendor/etc/init/android.hardware.media.c2-mediatek-64b.rc|13fc83667fcc3c7d82bbd5dd8bcb4b28bf92c675
+vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-extended-seccomp-policy|fe0b328c96869b8866b01fc27d36fe7058aff137
+vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-mediatek-seccomp-policy|52c520023c3198d30b25d8f0e5505199af705cf8
+vendor/etc/vintf/manifest/manifest_media_c2_default.xml|de8a57aa205f24e5ae3b7b358e95f2f42618000b
+vendor/lib64/libcodec2_fsr.so;DISABLE_CHECKELF|9875c4630cb83384afec0c6ffa26245569af1f0c
+vendor/lib64/libcodec2_mtk_c2store.so|c62a8253f014f9d3715cdfeefeafb472804620ea
+vendor/lib64/libcodec2_mtk_vdec.so|8db3244726e4735c98aced78e82102db1c3b84d4
+vendor/lib64/libcodec2_mtk_venc.so|3186c45b50ae63bf6ef300530a5c360d41aa95f4
+vendor/lib64/libcodec2_vpp_AIMEMC_plugin.so;DISABLE_CHECKELF|32bd19972e34f7d8f6a71df5da372cdc0ee78ceb
+vendor/lib64/libcodec2_vpp_AISR_plugin.so;DISABLE_CHECKELF|9d7b2d37fef4c15256cf39b6fde26d82f0f3f9d0
+vendor/lib64/libcodec2_vpp_dv_plugin.so|7dadfdb9898a61e09721cdc1c30bee257aa2516a
+vendor/lib64/libcodec2_vpp_fa_plugin.so|3d14b18f7543a9db0af734fcbfd3d414a7285781
+vendor/lib64/libcodec2_vpp_ft_plugin.so|4f49803d56be6f0041ed67ac13399d938d988213
+vendor/lib64/libcodec2_vpp_mi_plugin.so|a9b89bacfaa8b86513c20340e4ad79f0032d3310
+vendor/lib64/libcodec2_vpp_qt_plugin.so|18629c500e4ffe72d54d66e3e5baebbf411aa563
+vendor/lib64/libcodec2_vpp_roi_plugin.so|3de5289e2d6ab9b5d39beb7db186767c1e8a401a
+vendor/lib64/libcodec2_vpp_rs_plugin.so|1fd75da4614fd476b77fd710464cde8c63573963
+vendor/lib64/libformatter_mtk.so|8c52b30209c206f89f59a4af70a36a47a1cf4e3f
 
 # Media (Common)
 vendor/lib/AVCSecureVdecCA.so
@@ -934,40 +962,47 @@ vendor/lib64/libminiui.so
 odm/etc/nfc/libpn557_fw.so_pn557:vendor/lib64/libpn557_fw.so
 
 # NVRAM
-vendor/bin/hw/vendor.mediatek.hardware.nvram@1.1-service
 vendor/bin/nvram_daemon
 vendor/etc/init/nvram_daemon.rc
-vendor/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice.rc
-vendor/lib64/hw/vendor.mediatek.hardware.nvram@1.1-impl.so
 vendor/lib64/libconnfem.so
 vendor/lib64/libcustom_nvram.so
 vendor/lib64/libfile_op.so
 vendor/lib64/libnvram.so
 vendor/lib64/libnvram_sec.so
-vendor/lib64/vendor.mediatek.hardware.nvram@1.0.so
-vendor/lib64/vendor.mediatek.hardware.nvram@1.1.so
+
+# NVRAM (AIDL) - from Samsung Galaxy A17 4G (SM-A175F)
+vendor/bin/hw/vendor.mediatek.hardware.nvram-service|12f68511f6c995fec10d056e0b29c8a030700a77
+vendor/etc/init/vendor.mediatek.hardware.nvram-service.rc|e51b11b2212ee3b30752e92adf4bf32bd619c855
+vendor/lib64/hw/vendor.mediatek.hardware.nvram-impl.so|0ce1aa095a654f88cd7f4b9d637d4e67c5a0c4f1
+vendor/lib64/vendor.mediatek.hardware.nvram-V1-ndk.so|0ea34cc1a6b8f052727d015494df32d691a61260
 
 # Neural Networks (Vendor)
-vendor/bin/hw/android.hardware.neuralnetworks-shim-service-mtk
 vendor/etc/armnn_app.config
 vendor/etc/init/android.hardware.neuralnetworks-shim-service-mtk.rc
 vendor/etc/nnapi_powerhal.json
-vendor/etc/vintf/manifest/android.hardware.neuralnetworks-shim-service-mtk.xml
 vendor/lib64/libarmnn.so
 vendor/lib64/libarmnn_ndk.mtk.vndk.so
 vendor/lib64/libcmdl.so
 vendor/lib64/libcmdl_ndk.mtk.vndk.so
-vendor/lib64/libneuron_graph_delegate.mtk.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libnir_neon_driver_ndk.mtk.vndk.so
 vendor/lib64/libnpagent.so
 vendor/lib64/libnpagent_server.so
 vendor/lib64/libtflite_mtk.so;MODULE_SUFFIX=_vendor
-vendor/lib64/mt6789/libneuralnetworks_sl_driver_mtk_prebuilt.so;SYMLINK=vendor/lib64/libneuralnetworks_sl_driver_mtk_prebuilt.so
-vendor/lib64/mt6789/libneuron_adapter_mgvi.so;SYMLINK=vendor/lib64/libneuron_adapter_mgvi.so
 vendor/lib64/mt6789/libneuron_runtime.5.so;SYMLINK=vendor/lib64/libneuron_runtime.5.so
 vendor/lib64/vendor.mediatek.hardware.neuropilot.agent@1.0.so
 vendor/lib64/vendor.mediatek.hardware.neuropilot.agent@1.1.so
 vendor/lib64/vendor.mediatek.hardware.neuropilot.agent@1.2.so
+
+# Neural Networks (NeuroPilot) - from Samsung Galaxy A17 4G (SM-A175F)
+vendor/bin/hw/android.hardware.neuralnetworks-shim-service-mtk|ec53d0bbb45e88b544feb281201d68010133c9cc
+vendor/etc/vintf/manifest/android.hardware.neuralnetworks-shim-service-mtk.xml|86106f0c2c02a4ac31e73f8985caff712379abfc
+vendor/lib64/libneuron_graph_delegate.mtk.so;MODULE_SUFFIX=_vendor|cc27a11dcdf0c46d41a7dc94509e3aa02bca3ab5
+vendor/lib64/mt6789/libneuralnetworks_sl_driver_mtk_prebuilt.so;SYMLINK=vendor/lib64/libneuralnetworks_sl_driver_mtk_prebuilt.so|995abc530468ba9075c3c073aee6fe23c48bb3fa
+vendor/lib64/mt6789/libneuron_adapter_mgvi.so;SYMLINK=vendor/lib64/libneuron_adapter_mgvi.so|5c03bfb7394fe813c1cf7c3b49c6d91edcb6807f
+vendor/lib64/mt6789/libneuron_runtime.6.so;SYMLINK=vendor/lib64/libneuron_runtime.6.so|393a8a570c9d9076907368726abfee6f6492e4de
+vendor/lib64/mt6789/libneuron_runtime.7.so;SYMLINK=vendor/lib64/libneuron_runtime.7.so|0779f6c824cba20b522b19c8ab8ef4590b7f0a5e
+vendor/lib64/mt6789/libneuron_runtime.8.so;SYMLINK=vendor/lib64/libneuron_runtime.8.so|fa24466047a681d84489c6cd70335ab76f8955e6
+vendor/lib64/mt6789/libneuron_runtime.so;SYMLINK=vendor/lib64/libneuron_runtime.so|163ce44a605ffdaedd5f80ec4a4eeff0171038ae
 
 # Neural networks (System)
 system/etc/public.libraries-mtk.txt
@@ -1150,12 +1185,15 @@ vendor/bin/mcDriverDaemon
 vendor/etc/init/trustonic.rc
 
 # Tether Offload
-vendor/bin/hw/tetheroffloadservice
-vendor/bin/netdagent
-vendor/etc/init/netdagent.rc
-vendor/etc/init/tetheroffloadservice.rc
 vendor/lib64/libforkexecwrap.so
 vendor/lib64/libifcutils_mtk.so
+
+# Tether Offload (AIDL) - from Samsung Galaxy A17 4G (SM-A175F)
+vendor/bin/hw/tetheroffloadservice|b58d28c5b9a05a2d89ade39b92bdccd508a3e2f3
+vendor/bin/netdagent|9bb676f0a78ee17383e3b99967f9365cb33d97b7
+vendor/etc/init/netdagent.rc|36b37c99b262ceee76dec59b395fb5bb5dd94cf3
+vendor/etc/init/tetheroffloadservice.rc|6fc5b85acc5e15fb8bb6d9a85d497df05d98e619
+vendor/lib64/vendor.mediatek.hardware.netdagent-V1-ndk.so|49df645a2d08d0e105998237f6278017d0cfa155
 
 # Thermal
 vendor/etc/thermal/disable_skin_control.conf
@@ -1461,7 +1499,6 @@ vendor/lib64/libcamera_sendextdata.so
 vendor/lib64/libcustomer_cameradata.so
 vendor/lib64/libcustomer_testvision.so
 vendor/lib64/libgz_gp_client.so
-vendor/lib64/libgz_uree.so
 vendor/lib64/libhwconfigurationutil.so
 vendor/lib64/libimagebuffer_wrapper.so
 vendor/lib64/libktvdrc.so
@@ -1473,8 +1510,6 @@ vendor/lib64/libktvreverb.so
 vendor/lib64/libktvsoundtouch.so
 vendor/lib64/libktvvolume.so
 vendor/lib64/libmidasserviceintf_aidl.so
-vendor/lib64/libmtkcam_3rdparty.arc.sateis.custom.so
-vendor/lib64/libmtkcam_3rdparty.arc.sateis.so
 vendor/lib64/libmtkcam_pipelinepolicy-aov.so
 vendor/lib64/libocam_common.so
 vendor/lib64/liboplus.aishutter.so
@@ -1508,6 +1543,11 @@ vendor/lib64/vendor.oplus.hardware.appradioaidl-V1-ndk_platform.so
 vendor/lib64/vendor.oplus.hardware.cameraextension-V1-ndk_platform.so
 vendor/lib64/vendor.oplus.hardware.cammidasservice-V1-ndk_platform.so
 vendor/lib64/vendor.oplus.hardware.radio-V2-ndk_platform.so
+
+# Transitive Dependencies - from Samsung Galaxy A17 4G (SM-A175F, A175FXXS8DZK4)
+vendor/lib64/libbwc.so|41bae39688f933f469b9273c539e9379c0aaaf33
+vendor/lib64/libgz_uree.so|7b772a41702ebeaf69062e553c8aea41616e699c
+vendor/lib64/libion_ulit.so|6be045443c73eaa7c7a1ee7cff925abf8a2156d7
 
 # Wi-Fi
 vendor/etc/init/init.wlan_drv.rc
