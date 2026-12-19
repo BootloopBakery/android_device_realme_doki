@@ -31,6 +31,29 @@ on early-init
 
 
 on post-fs-data
+    # The modem supplies the IPv6 interface ID used by IMS. Linux 6.18
+    # otherwise generates a different ID when an ARPHRD_NONE link comes up.
+    write /proc/sys/net/ipv6/conf/ccmni0/addr_gen_mode 1
+    write /proc/sys/net/ipv6/conf/ccmni1/addr_gen_mode 1
+    write /proc/sys/net/ipv6/conf/ccmni2/addr_gen_mode 1
+    write /proc/sys/net/ipv6/conf/ccmni3/addr_gen_mode 1
+    write /proc/sys/net/ipv6/conf/ccmni4/addr_gen_mode 1
+    write /proc/sys/net/ipv6/conf/ccmni5/addr_gen_mode 1
+    write /proc/sys/net/ipv6/conf/ccmni6/addr_gen_mode 1
+    write /proc/sys/net/ipv6/conf/ccmni7/addr_gen_mode 1
+    write /proc/sys/net/ipv6/conf/ccmni8/addr_gen_mode 1
+    write /proc/sys/net/ipv6/conf/ccmni9/addr_gen_mode 1
+    write /proc/sys/net/ipv6/conf/ccmni10/addr_gen_mode 1
+    write /proc/sys/net/ipv6/conf/ccmni11/addr_gen_mode 1
+    write /proc/sys/net/ipv6/conf/ccmni12/addr_gen_mode 1
+    write /proc/sys/net/ipv6/conf/ccmni13/addr_gen_mode 1
+    write /proc/sys/net/ipv6/conf/ccmni14/addr_gen_mode 1
+    write /proc/sys/net/ipv6/conf/ccmni15/addr_gen_mode 1
+    write /proc/sys/net/ipv6/conf/ccmni16/addr_gen_mode 1
+    write /proc/sys/net/ipv6/conf/ccmni17/addr_gen_mode 1
+    write /proc/sys/net/ipv6/conf/ccmni18/addr_gen_mode 1
+    write /proc/sys/net/ipv6/conf/ccmni19/addr_gen_mode 1
+    write /proc/sys/net/ipv6/conf/ccmni20/addr_gen_mode 1
 
 # Encrypt phone function
     setprop vold.post_fs_data_done 1
