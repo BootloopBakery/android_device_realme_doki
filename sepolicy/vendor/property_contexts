@@ -1,4 +1,5 @@
 # Audio
+persist.vendor.audio.scenario               u:object_r:vendor_dolby_scenario_prop:s0 exact int
 vendor.audiomediatek.                       u:object_r:vendor_audioserver_prop:s0
 audio.tuning.def_path                       u:object_r:vendor_mtk_audio_prop:s0
 ro.oplus.audio.                             u:object_r:vendor_mtk_audio_prop:s0

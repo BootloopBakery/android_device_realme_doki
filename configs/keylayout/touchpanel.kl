@@ -1,2 +1,4 @@
-# OPLUS touchscreen v2 (FocalTech FT3518) double-tap-to-wake gesture key (KEY_F4 = 62)
+# FocalTech FT3518 double-tap-to-wake gesture keys
+# Linux KEY_WAKEUP (143) emitted by focaltech_ft3518.ko; KEY_F4 (62) legacy OPLUS
+key 143   WAKEUP
 key 62    WAKEUP

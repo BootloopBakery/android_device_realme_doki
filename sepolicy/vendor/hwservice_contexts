@@ -4,3 +4,4 @@ vendor.oplus.hardware.biometrics.fingerprint::IBiometricsFingerprint            
 # NXP NFC
 vendor.nxp.nxpnfc::INxpNfc                                                          u:object_r:nxpnfc_hwservice:s0
 vendor.nxp.nxpnfclegacy::INxpNfcLegacy                                              u:object_r:nxpnfc_hwservice:s0
+vendor.dolby.hardware.dms::IDms     u:object_r:hal_dms_hwservice:s0

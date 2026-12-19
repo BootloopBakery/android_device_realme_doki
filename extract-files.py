@@ -49,6 +49,10 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .replace_needed('android.hardware.gnss-V1-ndk_platform.so', 'android.hardware.gnss-V1-ndk.so'),
     'vendor/lib64/hw/mt6789/android.hardware.camera.provider@2.6-impl-mediatek.so': blob_fixup()
+        # On doki the GKI test alone truncates four devices to two. Keep
+        # the separate GSI check and the original physical/logical mapping.
+        .sig_replace('60 07 00 36 A8 00 00 90 08 D5 41 F9 08 01 40 B9 1F 15 00 71',
+                     '3B 00 00 14')
         .replace_needed('libhidlbase.so', 'libhidlbase-v32.so')
         .replace_needed('libbinder.so', 'libbinder-v32.so')
         .replace_needed('libutils.so', 'libutils-v32.so')

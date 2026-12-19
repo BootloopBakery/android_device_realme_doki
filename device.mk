@@ -64,6 +64,24 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_VIRTUAL_AB_COMPRESSION_METHOD := lz4
 
+# Dolby DAX for the HIDL 7 audio HAL. Only the software effect and DMS
+# are used here. The full upstream product also selects Xiaomi media HALs.
+PRODUCT_SOONG_NAMESPACES += hardware/dolby
+PRODUCT_PACKAGES += \
+    LunarisDolby \
+    libdapparamstorage \
+    libdlbdsservice \
+    libdlbpreg \
+    libspatializerparamstorage \
+    libswdap \
+    vendor.dolby.hardware.dms@2.0 \
+    vendor.dolby.hardware.dms@2.0-impl \
+    vendor.dolby.hardware.dms@2.0-service
+
+PRODUCT_COPY_FILES += \
+    hardware/dolby/configs/dax-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-default.xml \
+    hardware/dolby/proprietary/vendor/etc/init/vendor.dolby.hardware.dms@2.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.hardware.dms@2.0-service.rc
+
 # Audio
 $(call soong_config_set,android_hardware_audio,run_64bit,true)
 $(call soong_config_set_bool,android_hardware_audio,skip_speaker_layout_channel_mask_field,true)
@@ -138,7 +156,10 @@ PRODUCT_COPY_FILES += \
     system/core/libprocessgroup/profiles/cgroups.json:$(TARGET_COPY_OUT_VENDOR)/etc/cgroups.json \
     system/core/libprocessgroup/profiles/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
 
-# Dalvik configs
+# Use lower ART heap targets on the smaller RAM variants before zygote starts.
+$(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH):libinit_doki)
+
+# 8 GiB and fallback defaults
 PRODUCT_VENDOR_PROPERTIES += \
     dalvik.vm.heapstartsize=24m \
     dalvik.vm.heapgrowthlimit=256m \
