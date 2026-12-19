@@ -1,0 +1,8 @@
+# Resolve the IMS interface and manage its routes and policy routing rules.
+allowxperm volte_imsm_93 self:netlink_route_socket nlmsg {
+    RTM_GETLINK
+    RTM_NEWROUTE
+    RTM_DELROUTE
+    RTM_NEWRULE
+    RTM_DELRULE
+};
