@@ -1,0 +1,15 @@
+# Allow strongSwan (charon/starter/stroke) XFRM and route netlink ops on Linux 6.18.
+allow ipsec self:netlink_xfrm_socket nlmsg;
+allowxperm ipsec self:netlink_xfrm_socket nlmsg { 0x10-0x27 };
+allowxperm ipsec self:netlink_route_socket nlmsg {
+    RTM_NEWLINK
+    RTM_DELLINK
+    RTM_GETLINK
+    RTM_SETLINK
+    RTM_NEWADDR
+    RTM_DELADDR
+    RTM_NEWROUTE
+    RTM_DELROUTE
+    RTM_NEWRULE
+    RTM_DELRULE
+};

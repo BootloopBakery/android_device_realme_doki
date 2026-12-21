@@ -1104,6 +1104,7 @@ vendor/bin/volte_md_status
 vendor/bin/volte_rcs_ua
 vendor/bin/volte_stack
 vendor/bin/volte_ua
+vendor/etc/init/init.md_apps.rc
 vendor/etc/init/init.volte_imcb.rc
 vendor/etc/init/init.volte_imsm_93.rc
 vendor/etc/init/init.volte_md_status.rc
@@ -1128,6 +1129,43 @@ vendor/lib64/libverno.so
 vendor/lib64/libwo.so
 vendor/lib64/vendor.mediatek.hardware.clientapi@1.0.so
 vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so;MODULE_SUFFIX=_vendor
+
+# Radio (Wi-Fi calling)
+vendor/bin/charon
+vendor/bin/epdg_wod
+vendor/bin/starter
+vendor/bin/stroke
+vendor/bin/wfca
+vendor/etc/init/init.wfca.rc
+vendor/etc/ipsec/ipsec.conf
+vendor/etc/ipsec/ipsec.d/cacerts/DigiCertGlobalRootCA.crt
+vendor/etc/ipsec/ipsec.d/cacerts/DigiCertGlobalRootG2.crt
+vendor/etc/ipsec/ipsec.d/cacerts/DigiCertGlobalRootG3.crt
+vendor/etc/ipsec/ipsec.d/cacerts/Entrust.net_Certification_Authority_2048.cer
+vendor/etc/ipsec/ipsec.d/cacerts/EntrustRootCertificationAuthorityG2_root.crt
+vendor/etc/ipsec/ipsec.d/cacerts/GeoTrust_PCA_G3_Root.der
+vendor/etc/ipsec/ipsec.d/cacerts/GeoTrust_Primary_CA.der
+vendor/etc/ipsec/ipsec.d/cacerts/GeoTrust_Primary_CA_G2_ECC.der
+vendor/etc/ipsec/ipsec.d/cacerts/GlobalSign_root_CA.crt
+vendor/etc/ipsec/ipsec.d/cacerts/LibertyGlobalEnterprise-Root-CA-G1.crt
+vendor/etc/ipsec/ipsec.d/cacerts/Root-R3.cer
+vendor/etc/ipsec/ipsec.d/cacerts/Root_CA_1003.crt
+vendor/etc/ipsec/ipsec.d/cacerts/USERTrustRSACertificationAuthority.crt
+vendor/etc/ipsec/ipsec.d/cacerts/VeriSignClass3G4.der
+vendor/etc/ipsec/ipsec.d/cacerts/VeriSignClass3G5.der
+vendor/etc/ipsec/ipsec.d/cacerts/VeriSignUniversalRootCertification.der
+vendor/etc/ipsec/ipsec.d/cacerts/gold.cer
+vendor/etc/ipsec/ipsec.d/cacerts/root-singtel.crt
+vendor/etc/ipsec/ipsec.d/cacerts/thawte.der
+vendor/etc/ipsec/ssl/openssl.cnf
+vendor/etc/ipsec/strongswan.conf
+vendor/lib64/libcharon-ss.so
+vendor/lib64/libcrypto-md.so
+vendor/lib64/libcurl-md.so
+vendor/lib64/libhydra.so
+vendor/lib64/libsimaka.so
+vendor/lib64/libssl-md.so
+vendor/lib64/libstrongswan.so
 
 # Radio (gsm0710muxd) - from rodin-user-15-AP3A.240905.015.A2-OS2.0.5.0.VOJCNXM-release-keys
 vendor/bin/gsm0710muxd

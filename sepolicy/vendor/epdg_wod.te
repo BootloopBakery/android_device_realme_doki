@@ -1,0 +1,15 @@
+# Manage ePDG XFRM interfaces, IPsec SAs/SPs, and routing on Linux 6.18.
+allow epdg_wod self:netlink_xfrm_socket { nlmsg_read nlmsg };
+allowxperm epdg_wod self:netlink_xfrm_socket nlmsg { 0x10-0x27 };
+allowxperm epdg_wod self:netlink_route_socket nlmsg {
+    RTM_NEWLINK
+    RTM_DELLINK
+    RTM_GETLINK
+    RTM_SETLINK
+    RTM_NEWADDR
+    RTM_DELADDR
+    RTM_NEWROUTE
+    RTM_DELROUTE
+    RTM_NEWRULE
+    RTM_DELRULE
+};
