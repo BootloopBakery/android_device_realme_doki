@@ -995,7 +995,7 @@ vendor/lib64/vendor.mediatek.hardware.neuropilot.agent@1.2.so
 
 # Neural Networks (NeuroPilot) - from Samsung Galaxy A17 4G (SM-A175F)
 vendor/bin/hw/android.hardware.neuralnetworks-shim-service-mtk|ec53d0bbb45e88b544feb281201d68010133c9cc
-vendor/etc/vintf/manifest/android.hardware.neuralnetworks-shim-service-mtk.xml|86106f0c2c02a4ac31e73f8985caff712379abfc
+vendor/etc/vintf/manifest/android.hardware.neuralnetworks-shim-service-mtk.xml|525b7192c805d1df8a1d3a710c86da4b7a131a17
 vendor/lib64/libneuron_graph_delegate.mtk.so;MODULE_SUFFIX=_vendor|cc27a11dcdf0c46d41a7dc94509e3aa02bca3ab5
 vendor/lib64/mt6789/libneuralnetworks_sl_driver_mtk_prebuilt.so;SYMLINK=vendor/lib64/libneuralnetworks_sl_driver_mtk_prebuilt.so|995abc530468ba9075c3c073aee6fe23c48bb3fa
 vendor/lib64/mt6789/libneuron_adapter_mgvi.so;SYMLINK=vendor/lib64/libneuron_adapter_mgvi.so|5c03bfb7394fe813c1cf7c3b49c6d91edcb6807f

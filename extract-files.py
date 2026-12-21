@@ -86,6 +86,8 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('android.hardware.security.rkp-V3-ndk.so'),
     'vendor/etc/init/android.hardware.neuralnetworks-shim-service-mtk.rc': blob_fixup()
         .regex_replace('start', 'enable'),
+    'vendor/etc/vintf/manifest/android.hardware.neuralnetworks-shim-service-mtk.xml': blob_fixup()
+        .regex_replace(r'\s*<fqname>IDevice/mtk-gpu_shim</fqname>\n', '\n'),
     (
         'vendor/lib64/libspeech_enh_lib.so',
         'vendor/lib64/libalsautils-v32.so',
