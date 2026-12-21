@@ -28,34 +28,46 @@ constexpr const char* kMaxBrightnessPath = "/sys/class/leds/lcd-backlight/max_br
 //   4..2047   : normal SDR brightness range (normal_max_brightness=2047)
 //   2048..3726: clamped to 2047 by panel driver
 //   3727..4095: hardware HBM mode (0x53 0xE0)
+//
+// DisplayDeviceConfig sets highBrightnessMode.transitionPoint to 218/254
+// (~0.8582677), which BrightnessSynchronizer maps to luma 219:
+//   luma 0        -> DBV 0          (panel off)
+//   luma 1..219   -> DBV 4..2047    (normal SDR)
+//   luma 220..255 -> DBV 3727..4095 (hardware HBM)
 constexpr uint32_t kNormalMinBrightness = 4;
 constexpr uint32_t kNormalMaxBrightness = 2047;
+constexpr uint32_t kHbmMinBrightness = 3727;
+constexpr uint32_t kHbmMaxBrightness = 4095;
+constexpr uint32_t kNormalMaxLuma = 219;
+constexpr uint32_t kHbmMinLuma = kNormalMaxLuma + 1;
+constexpr uint32_t kMaxLuma = 255;
 constexpr int32_t kBacklightId = static_cast<int32_t>(LightType::BACKLIGHT);
 
 }  // namespace
 
 Lights::Lights() : max_brightness_(readMaxBrightness()) {
-    LOG(INFO) << "Initialized doki backlight HAL (range " << kNormalMinBrightness << ".."
-              << max_brightness_ << ")";
+    LOG(INFO) << "Initialized doki backlight HAL (SDR " << kNormalMinBrightness << ".."
+              << std::min(max_brightness_, kNormalMaxBrightness) << ", max " << max_brightness_
+              << ")";
 }
 
 uint32_t Lights::readMaxBrightness() {
     std::string raw;
     if (!android::base::ReadFileToString(kMaxBrightnessPath, &raw, true)) {
         PLOG(WARNING) << "Unable to read " << kMaxBrightnessPath << "; defaulting to "
-                      << kNormalMaxBrightness;
-        return kNormalMaxBrightness;
+                      << kHbmMaxBrightness;
+        return kHbmMaxBrightness;
     }
 
     const std::string trimmed = android::base::Trim(raw);
     uint32_t parsed = 0;
     if (!android::base::ParseUint(trimmed, &parsed)) {
         LOG(WARNING) << "Invalid max_brightness value '" << trimmed << "'; defaulting to "
-                     << kNormalMaxBrightness;
-        return kNormalMaxBrightness;
+                     << kHbmMaxBrightness;
+        return kHbmMaxBrightness;
     }
 
-    return std::clamp(parsed, kNormalMinBrightness, kNormalMaxBrightness);
+    return std::clamp(parsed, kNormalMinBrightness, kHbmMaxBrightness);
 }
 
 uint32_t Lights::argbToLuma(uint32_t color) {
@@ -77,8 +89,19 @@ uint32_t Lights::mapBrightness(uint32_t luma) const {
         return 0;
     }
 
-    const uint32_t span = max_brightness_ - kNormalMinBrightness;
-    return ((luma - 1u) * span) / 254u + kNormalMinBrightness;
+    const uint32_t sdr_max = std::min(max_brightness_, kNormalMaxBrightness);
+    if (luma <= kNormalMaxLuma) {
+        const uint32_t span = sdr_max - kNormalMinBrightness;
+        return ((luma - 1u) * span) / (kNormalMaxLuma - 1u) + kNormalMinBrightness;
+    }
+
+    if (max_brightness_ < kHbmMinBrightness) {
+        return sdr_max;
+    }
+
+    const uint32_t hbm_max = std::min(max_brightness_, kHbmMaxBrightness);
+    const uint32_t hbm_span = hbm_max - kHbmMinBrightness;
+    return ((luma - kHbmMinLuma) * hbm_span) / (kMaxLuma - kHbmMinLuma) + kHbmMinBrightness;
 }
 
 ndk::ScopedAStatus Lights::setLightState(int32_t id, const HwLightState& state) {

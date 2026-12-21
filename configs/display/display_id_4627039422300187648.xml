@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 BootloopBakery
+     SPDX-License-Identifier: Apache-2.0
+-->
+<displayConfiguration>
+    <name>Samsung AMS643AG01</name>
+
+    <!--
+         Backlight float [0.0..1.0] maps via BrightnessSynchronizer to luma 1..255:
+           0.0       (luma 1)   -> DBV 4    (~2 nits, minimum visible on AMS643AG01)
+           0.8582677 (luma 219) -> DBV 2047 (~430 nits, normal SDR max / HBM transition)
+           0.8622047 (luma 220) -> DBV 3727 (~450 nits, hardware HBM entry)
+           1.0       (luma 255) -> DBV 4095 (~800 nits, hardware HBM peak)
+    -->
+    <screenBrightnessMap>
+        <point>
+            <value>0.0</value>
+            <nits>2.0</nits>
+        </point>
+        <point>
+            <value>0.4291339</value>
+            <nits>215.0</nits>
+        </point>
+        <point>
+            <value>0.8582677</value>
+            <nits>430.0</nits>
+        </point>
+        <point>
+            <value>0.8622047</value>
+            <nits>450.0</nits>
+        </point>
+        <point>
+            <value>1.0</value>
+            <nits>800.0</nits>
+        </point>
+    </screenBrightnessMap>
+
+    <screenBrightnessDefault>0.27</screenBrightnessDefault>
+
+    <highBrightnessMode enabled="true">
+        <transitionPoint>0.8582677</transitionPoint>
+        <minimumLux>10000</minimumLux>
+        <timing>
+            <timeWindowSecs>1800</timeWindowSecs>
+            <timeMaxSecs>300</timeMaxSecs>
+            <timeMinSecs>60</timeMinSecs>
+        </timing>
+        <allowInLowPowerMode>false</allowInLowPowerMode>
+    </highBrightnessMode>
+
+    <autoBrightness enabled="true">
+        <luxToBrightnessMapping>
+            <mode>default</mode>
+            <setting>normal</setting>
+            <map>
+                <point>
+                    <first>0</first>
+                    <second>0.008</second>
+                </point>
+                <point>
+                    <first>4</first>
+                    <second>0.030</second>
+                </point>
+                <point>
+                    <first>10</first>
+                    <second>0.056</second>
+                </point>
+                <point>
+                    <first>20</first>
+                    <second>0.086</second>
+                </point>
+                <point>
+                    <first>40</first>
+                    <second>0.123</second>
+                </point>
+                <point>
+                    <first>80</first>
+                    <second>0.180</second>
+                </point>
+                <point>
+                    <first>140</first>
+                    <second>0.237</second>
+                </point>
+                <point>
+                    <first>220</first>
+                    <second>0.294</second>
+                </point>
+                <point>
+                    <first>320</first>
+                    <second>0.351</second>
+                </point>
+                <point>
+                    <first>500</first>
+                    <second>0.429</second>
+                </point>
+                <point>
+                    <first>900</first>
+                    <second>0.523</second>
+                </point>
+                <point>
+                    <first>1500</first>
+                    <second>0.628</second>
+                </point>
+                <point>
+                    <first>2500</first>
+                    <second>0.733</second>
+                </point>
+                <point>
+                    <first>4000</first>
+                    <second>0.820</second>
+                </point>
+                <point>
+                    <first>8000</first>
+                    <second>0.8582677</second>
+                </point>
+                <point>
+                    <first>10000</first>
+                    <second>0.8622047</second>
+                </point>
+                <point>
+                    <first>20000</first>
+                    <second>0.930</second>
+                </point>
+                <point>
+                    <first>40000</first>
+                    <second>1.0</second>
+                </point>
+            </map>
+        </luxToBrightnessMapping>
+    </autoBrightness>
+</displayConfiguration>

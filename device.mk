@@ -281,9 +281,12 @@ PRODUCT_PACKAGES += \
     android.hardware.security.rkp-V3-ndk.vendor:64 \
     libcppbor_external.vendor:64
 
-# Lights (scales 0-255 to /sys/class/leds/lcd-backlight normal range 2..2047)
+# Lights & DisplayDeviceConfig (SDR 4..2047, sunlight HBM 3727..4095)
 PRODUCT_PACKAGES += \
     android.hardware.lights-service.doki
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/display/display_id_4627039422300187648.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4627039422300187648.xml
 
 # Linker
 PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \
