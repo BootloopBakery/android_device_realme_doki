@@ -24,10 +24,11 @@ constexpr const char* kMaxBrightnessPath = "/sys/class/leds/lcd-backlight/max_br
 // Samsung AMS643AG01 exposes 0..4095 via leds-mtk:
 //   0         : panel off
 //   1         : reserved for AOD ignore in panel_oplus2269c_ams643ag01
-//   2..2047   : normal SDR brightness range (normal_max_brightness=2047)
+//   2..3      : below panel emission threshold (physically black)
+//   4..2047   : normal SDR brightness range (normal_max_brightness=2047)
 //   2048..3726: clamped to 2047 by panel driver
 //   3727..4095: hardware HBM mode (0x53 0xE0)
-constexpr uint32_t kNormalMinBrightness = 2;
+constexpr uint32_t kNormalMinBrightness = 4;
 constexpr uint32_t kNormalMaxBrightness = 2047;
 constexpr int32_t kBacklightId = static_cast<int32_t>(LightType::BACKLIGHT);
 
