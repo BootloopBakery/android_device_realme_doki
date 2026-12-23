@@ -133,6 +133,15 @@ blob_fixups: blob_fixups_user_type = {
         .fix_soname(),
     'vendor/lib64/librilfusion.so': blob_fixup()
         .replace_needed('vendor.mediatek.hardware.mtkradioex@3.0.so', 'vendor.mediatek.hardware.mtkradioex@3.0-rmx.so'),
+    'vendor/lib64/libmtkrilutils.so': blob_fixup()
+        # Return 0 from isWifiApnExplicitlyConfigured() so
+        # RmcDcCommonReqHandler::adjustBearerBitmask() grants IWLAN
+        # (0x7fffffff) to Wi-Fi-capable APN types (IMS/MMS/XCAP/emergency)
+        # with bearer_bitmask=0 while keeping default internet WWAN-only.
+        .sig_replace(
+            'E0 03 1F 2A C0 03 5F D6 20 00 80 52 C0 03 5F D6 20 00 80 52 C0 03 5F D6 20 00 80 52 C0 03 5F D6 E0 03 1F 2A C0 03 5F D6',
+            'E0 03 1F 2A C0 03 5F D6 20 00 80 52 C0 03 5F D6 E0 03 1F 2A',
+        ),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
