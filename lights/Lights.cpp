@@ -53,15 +53,15 @@ Lights::Lights() : max_brightness_(readMaxBrightness()) {
 
 uint32_t Lights::readMaxBrightness() {
     std::string raw;
-    if (!android::base::ReadFileToString(kMaxBrightnessPath, &raw, true)) {
+    if (!::android::base::ReadFileToString(kMaxBrightnessPath, &raw, true)) {
         PLOG(WARNING) << "Unable to read " << kMaxBrightnessPath << "; defaulting to "
                       << kHbmMaxBrightness;
         return kHbmMaxBrightness;
     }
 
-    const std::string trimmed = android::base::Trim(raw);
+    const std::string trimmed = ::android::base::Trim(raw);
     uint32_t parsed = 0;
-    if (!android::base::ParseUint(trimmed, &parsed)) {
+    if (!::android::base::ParseUint(trimmed, &parsed)) {
         LOG(WARNING) << "Invalid max_brightness value '" << trimmed << "'; defaulting to "
                      << kHbmMaxBrightness;
         return kHbmMaxBrightness;
@@ -113,7 +113,7 @@ ndk::ScopedAStatus Lights::setLightState(int32_t id, const HwLightState& state) 
     const uint32_t level = mapBrightness(luma);
 
     std::lock_guard<std::mutex> guard(lock_);
-    if (!android::base::WriteStringToFile(std::to_string(level), kBrightnessPath, true)) {
+    if (!::android::base::WriteStringToFile(std::to_string(level), kBrightnessPath, true)) {
         PLOG(ERROR) << "Failed to write backlight level " << level << " to " << kBrightnessPath;
         return ndk::ScopedAStatus::fromStatus(STATUS_FAILED_TRANSACTION);
     }
