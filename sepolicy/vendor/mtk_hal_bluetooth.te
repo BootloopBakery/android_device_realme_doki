@@ -1,1 +1,0 @@
-allow mtk_hal_bluetooth proc_oplus_version:file r_file_perms;

@@ -8,8 +8,6 @@ allow mtk_hal_camera vendor_arcsoft_data_file:file { read write create getattr o
 allow mtk_hal_camera vendor_megvii_data_file:dir { read write open add_name search };
 allow mtk_hal_camera vendor_megvii_data_file:file { read write create getattr open };
 allow mtk_hal_camera property_socket:sock_file write;
-allow mtk_hal_camera proc_oplus_scheduler:dir r_dir_perms;
-allow mtk_hal_camera proc_oplus_scheduler:file rw_file_perms;
 allow mtk_hal_camera persist_data_file:dir search;
 allow mtk_hal_camera persist_camera_file:dir create_dir_perms;
 allow mtk_hal_camera persist_camera_file:file create_file_perms;

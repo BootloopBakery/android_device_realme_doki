@@ -2,10 +2,6 @@ import /vendor/etc/init/hw/init.mtkgki.rc
 
 # RMX3630 (MT6789) project init configuration
 
-on early-init
-    # Allow touch firmware sysfs fallback on OPLUS TP driver
-    write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
-
 on post-fs
     # Trustonic TEE persistent registry (from stock vendor/etc/init/tee.rc)
     chown system system /mnt/vendor/persist

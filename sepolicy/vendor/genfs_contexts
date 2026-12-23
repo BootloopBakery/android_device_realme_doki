@@ -1,5 +1,4 @@
 # Battery
-genfscon sysfs /devices/platform/odm/odm:usb_switch/power_supply/usb_switch                          u:object_r:sysfs_battery:s0
 genfscon sysfs /devices/platform/mtk_ctd/power_supply                                                u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/soc/10026000.pwrap/10026000.pwrap:mt6366/mt6358-chrdet/power_supply u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/soc/10026000.pwrap/10026000.pwrap:mt6366/mtk-charger-detection/power_supply u:object_r:sysfs_batteryinfo:s0
@@ -142,12 +141,8 @@ genfscon sysfs /devices/platform/soc/11f00000.i2c/i2c-7/7-006f/wakeup           
 genfscon sysfs /devices/platform/soc/11f00000.i2c/i2c-7/7-006f/power_supply/sc8547-voocphy          u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/virtual/hf_manager/hf_manager/sar_cali                                      u:object_r:sysfs_batteryinfo:s0
 
-# OPLUS proc nodes (fingerprint, board version & touchpanel)
+# Fingerprint proc node (Goodix GF3956)
 genfscon proc /fp_id                                                                                u:object_r:proc_fp_id:s0
-genfscon proc /lcd_type                                                                             u:object_r:proc_fp_id:s0
-genfscon proc /tee_bind_core                                                                        u:object_r:proc_fp_id:s0
-genfscon proc /oplusVersion/prjName                                                                 u:object_r:proc_oplus_version:s0
-genfscon proc /touchpanel                                                                           u:object_r:proc_touchpanel:s0
-genfscon proc /oplus_scheduler                                                                      u:object_r:proc_oplus_scheduler:s0
+
 # FocalTech FT3518 double-tap-to-wake sysfs node
 genfscon sysfs /devices/platform/soc/11e00000.i2c/i2c-0/0-0038/dt2w_enable                         u:object_r:sysfs_tp_dt2w:s0
