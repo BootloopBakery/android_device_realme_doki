@@ -78,6 +78,7 @@ ro.vendor.mtk_tee_gp_support=1
 ro.vendor.mtk_widevine_drm_l1_support=1
 
 # Display
+debug.hwui.renderer=skiagl
 debug.hwui.skia_tracing_enabled=false
 debug.hwui.skia_use_perfetto_track_events=false
 debug.mediatek.disp_decompress=1
