@@ -151,6 +151,15 @@ blob_fixups: blob_fixups_user_type = {
             '42 4C 03 94 A8 C3 5D B8 08 0E F8 37 A1 93 00 D1',
             'EA 6E 03 94',
         ),
+    'vendor/lib64/hw/mt6789/mapper.mediatek.so': blob_fixup()
+        # Silence GrallocMapperV5::getMetadata() ANDROID_LOG_ERROR spam
+        # ("Failed to get metadata. Mapper error: 7") on every frame when
+        # SurfaceFlinger queries unsupported metadata types, while still
+        # returning the original AIMapper_Error code.
+        .sig_replace(
+            '44 72 00 94 BF 1A 00 71 C2 01 00 54 1F 20 03 D5',
+            '1F 20 03 D5',
+        ),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
