@@ -142,6 +142,15 @@ blob_fixups: blob_fixups_user_type = {
             'E0 03 1F 2A C0 03 5F D6 20 00 80 52 C0 03 5F D6 20 00 80 52 C0 03 5F D6 20 00 80 52 C0 03 5F D6 E0 03 1F 2A C0 03 5F D6',
             'E0 03 1F 2A C0 03 5F D6 20 00 80 52 C0 03 5F D6 E0 03 1F 2A',
         ),
+    'vendor/lib64/libmtk-ril.so': blob_fixup()
+        # Modem emits "+EIREG=<reg_state>,...,<rat>,..." with '=' instead of ':'.
+        # Call RfxAtLine::atTokEqual() instead of atTokStart() in
+        # RmcImsControlUrcHandler::handleImsEiregInfo() so ImsService receives
+        # +EIREG rat=1 (IWLAN/Wi-Fi) and reports VoWiFi registration properly.
+        .sig_replace(
+            '42 4C 03 94 A8 C3 5D B8 08 0E F8 37 A1 93 00 D1',
+            'EA 6E 03 94',
+        ),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
