@@ -19,14 +19,14 @@ RUNTIME_OVERRIDE_LOG_LEVEL                  u:object_r:exported_default_prop:s0
 demo.                                       u:object_r:exported_default_prop:s0
 
 # Fingerprint
-persist.vendor.goodix.dump_data             u:object_r:vendor_fingerprint_prop:s0
-persist.vendor.sys.fp.goodix.spmt.flag      u:object_r:vendor_fingerprint_prop:s0
-vendor.fp.goodix.X.offset                   u:object_r:vendor_fingerprint_prop:s0
-vendor.fp.goodix.Y.offset                   u:object_r:vendor_fingerprint_prop:s0
-vendor.fp.currentUid                        u:object_r:vendor_fingerprint_prop:s0
-persist.vendor.fp.sensorUid                 u:object_r:vendor_fingerprint_prop:s0
-persist.vendor.sys.fp.fod.location.X_Y         u:object_r:vendor_fingerprint_prop:s0
-persist.vendor.sys.fp.fod.size.width_height    u:object_r:vendor_fingerprint_prop:s0
+persist.vendor.goodix.dump_data             u:object_r:vendor_goodix_fp_prop:s0
+persist.vendor.sys.fp.goodix.spmt.flag      u:object_r:vendor_goodix_fp_prop:s0
+vendor.fp.goodix.X.offset                   u:object_r:vendor_goodix_fp_prop:s0
+vendor.fp.goodix.Y.offset                   u:object_r:vendor_goodix_fp_prop:s0
+vendor.fp.currentUid                        u:object_r:vendor_goodix_fp_prop:s0
+persist.vendor.fp.sensorUid                 u:object_r:vendor_goodix_fp_prop:s0
+persist.vendor.sys.fp.fod.location.X_Y         u:object_r:vendor_goodix_fp_prop:s0
+persist.vendor.sys.fp.fod.size.width_height    u:object_r:vendor_goodix_fp_prop:s0
 
 # Key manager
 ro.mtk_key_manager_support                  u:object_r:vendor_mtk_default_prop:s0
@@ -41,10 +41,10 @@ vendor.tee.googlekey.status                          u:object_r:vendor_mtk_trust
 vendor.bluetooth_fw_ver                              u:object_r:vendor_mtk_wmt_prop:s0
 
 # OPLUS Fingerprint
-vendor.oplus.biometrics.fingerprint.        u:object_r:vendor_fingerprint_prop:s0
-persist.vendor.fingerprint.                 u:object_r:vendor_fingerprint_prop:s0
-persist.vendor.side.fp.                     u:object_r:vendor_fingerprint_prop:s0
-oplus.fingerprint.                          u:object_r:vendor_fingerprint_prop:s0
-oplus.goodix.fp                             u:object_r:vendor_fingerprint_prop:s0
-vendor.fingerprint.                         u:object_r:vendor_fingerprint_prop:s0
-vendor.oplus.radio.inf.gf.alg               u:object_r:vendor_fingerprint_prop:s0
+vendor.oplus.biometrics.fingerprint.        u:object_r:vendor_goodix_fp_prop:s0
+persist.vendor.fingerprint.                 u:object_r:vendor_goodix_fp_prop:s0
+persist.vendor.side.fp.                     u:object_r:vendor_goodix_fp_prop:s0
+oplus.fingerprint.                          u:object_r:vendor_goodix_fp_prop:s0
+oplus.goodix.fp                             u:object_r:vendor_goodix_fp_prop:s0
+vendor.fingerprint.                         u:object_r:vendor_goodix_fp_prop:s0
+vendor.oplus.radio.inf.gf.alg               u:object_r:vendor_goodix_fp_prop:s0

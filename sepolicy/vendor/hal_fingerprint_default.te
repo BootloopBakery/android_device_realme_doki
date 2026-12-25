@@ -17,5 +17,5 @@ hal_client_domain(hal_fingerprint_default, hal_power)
 hal_client_domain(hal_fingerprint_default, hal_health)
 
 get_prop(hal_fingerprint_default, boot_status_prop)
-get_prop(hal_fingerprint_default, vendor_fingerprint_prop)
-set_prop(hal_fingerprint_default, vendor_fingerprint_prop)
+get_prop(hal_fingerprint_default, vendor_goodix_fp_prop)
+set_prop(hal_fingerprint_default, vendor_goodix_fp_prop)
