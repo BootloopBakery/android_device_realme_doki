@@ -160,6 +160,9 @@ blob_fixups: blob_fixups_user_type = {
             '44 72 00 94 BF 1A 00 71 C2 01 00 54 1F 20 03 D5',
             '1F 20 03 D5',
         ),
+    'vendor/lib64/libudf.so': blob_fixup()
+        # Android 17 QPR2 const-qualified unwindstack::Elf::GetRelPc().
+        .add_needed('libunwindstack_shim.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

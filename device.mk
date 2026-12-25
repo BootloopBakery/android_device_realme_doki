@@ -454,6 +454,7 @@ PRODUCT_PACKAGES += \
     libhidlmemory.vendor \
     libbase_shim:64 \
     libprocessgroup_shim:64 \
+    libunwindstack_shim \
     libbinder-v32:64 \
     libhidlbase-v32:64 \
     libstagefright_foundation-v33:64 \
